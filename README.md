@@ -71,3 +71,4 @@ sudo chmod -R 775 storage bootstrap/cache database
 
 ---
 *U.R.T. — Sound System Culture & Independent Electronic Music Collective — Est. 2024*
+# NoiseCartel
