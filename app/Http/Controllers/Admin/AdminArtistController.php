@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Artist;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class AdminArtistController extends Controller
 {
@@ -26,13 +27,21 @@ class AdminArtistController extends Controller
             'name' => 'required|string|max:255',
             'role' => 'required|string|max:255',
             'bio' => 'required|string',
-            'image' => 'nullable|string',
+            'image' => 'nullable',
             'soundcloud' => 'nullable|url|max:255',
             'spotify' => 'nullable|url|max:255',
             'youtube' => 'nullable|url|max:255',
             'instagram' => 'nullable|url|max:255',
             'facebook' => 'nullable|url|max:255',
         ]);
+
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('artists', 'public');
+            $imagePath = 'storage/' . $path;
+        } elseif ($request->filled('image')) {
+            $imagePath = $request->input('image');
+        }
 
         $socialLinks = array_filter([
             'soundcloud' => $validated['soundcloud'] ?? null,
@@ -47,7 +56,7 @@ class AdminArtistController extends Controller
             'slug' => Str::slug($validated['name']),
             'role' => $validated['role'],
             'bio' => $validated['bio'],
-            'image' => $validated['image'] ?? null,
+            'image' => $imagePath,
             'social_links' => !empty($socialLinks) ? $socialLinks : null,
         ]);
 
@@ -65,13 +74,24 @@ class AdminArtistController extends Controller
             'name' => 'required|string|max:255',
             'role' => 'required|string|max:255',
             'bio' => 'required|string',
-            'image' => 'nullable|string',
+            'image' => 'nullable',
             'soundcloud' => 'nullable|url|max:255',
             'spotify' => 'nullable|url|max:255',
             'youtube' => 'nullable|url|max:255',
             'instagram' => 'nullable|url|max:255',
             'facebook' => 'nullable|url|max:255',
         ]);
+
+        $imagePath = $artist->image;
+        if ($request->hasFile('image')) {
+            if ($artist->image && !Str::startsWith($artist->image, ['http://', 'https://', 'img/'])) {
+                Storage::disk('public')->delete(str_replace('storage/', '', $artist->image));
+            }
+            $path = $request->file('image')->store('artists', 'public');
+            $imagePath = 'storage/' . $path;
+        } elseif ($request->filled('image')) {
+            $imagePath = $request->input('image');
+        }
 
         $socialLinks = array_filter([
             'soundcloud' => $validated['soundcloud'] ?? null,
@@ -86,7 +106,7 @@ class AdminArtistController extends Controller
             'slug' => Str::slug($validated['name']),
             'role' => $validated['role'],
             'bio' => $validated['bio'],
-            'image' => $validated['image'] ?? $artist->image,
+            'image' => $imagePath,
             'social_links' => !empty($socialLinks) ? $socialLinks : null,
         ]);
 
@@ -95,6 +115,9 @@ class AdminArtistController extends Controller
 
     public function destroy(Artist $artist)
     {
+        if ($artist->image && !Str::startsWith($artist->image, ['http://', 'https://', 'img/'])) {
+            Storage::disk('public')->delete(str_replace('storage/', '', $artist->image));
+        }
         $artist->delete();
         return redirect()->route('admin.artists.index')->with('success', 'Artista eliminato con successo.');
     }

@@ -1,51 +1,113 @@
 @extends('layouts.public')
 
 @section('content')
-<div class="relative bg-transparent min-h-[85vh] py-32 md:py-48 px-4 flex flex-col items-center justify-center text-center overflow-hidden">
-    <div class="relative max-w-4xl mx-auto space-y-8 z-10">
-        <h1 class="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-wider text-white mb-6">
-            Underground <span class="text-red-600">Remind Tek</span>
-        </h1>
-        <p class="text-lg md:text-2xl text-zinc-400 max-w-2xl mx-auto font-mono">
-            Sound System Culture & Independent Electronic Music Collective.
+<div class="relative bg-transparent min-h-[90vh] py-28 md:py-40 px-4 flex flex-col items-center justify-center text-center overflow-hidden border-b border-zinc-900">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(163,230,53,0.08)_0,transparent_70%)] pointer-events-none"></div>
+    <div class="relative max-w-5xl mx-auto space-y-8 z-10">
+        <!-- Subtitle -->
+        <p class="text-lg md:text-2xl text-zinc-300 max-w-3xl mx-auto font-mono tracking-wide uppercase">
+            SOUND SYSTEM CULTURE &bull; TEKNO UNDERGROUND
         </p>
-        <div class="flex flex-wrap justify-center gap-4 pt-6">
-            <a href="{{ route('artists.index') }}" class="bg-red-600 text-white font-bold px-8 py-4 rounded uppercase tracking-wider hover:bg-red-700 transition font-mono">Artisti</a>
-            <a href="{{ route('news.index') }}" class="border border-zinc-800 font-bold px-8 py-4 rounded uppercase tracking-wider hover:bg-zinc-900 transition font-mono">News & Eventi</a>
+
+        <!-- Main Title -->
+        <h1 class="text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter text-lime-400 drop-shadow-[0_0_35px_rgba(163,230,53,0.5)]">
+            NOISE CARTEL
+        </h1>
+
+        <!-- Event Badge (Positioned below title & subtitle) -->
+        @php $activeEvent = $currentEvent ?? \App\Models\Event::where('is_active', true)->first(); @endphp
+        @if(isset($activeEvent) && $activeEvent)
+            <div class="inline-flex items-center gap-3 px-5 py-2 rounded-none bg-zinc-950/80 backdrop-blur border border-lime-400/50 text-lime-400 font-mono text-xs md:text-sm tracking-widest uppercase shadow-[0_0_15px_rgba(163,230,53,0.3)]">
+                <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+                {{ Str::upper(\Carbon\Carbon::parse($activeEvent->date)->translatedFormat('l d F')) }} &bull; {{ Str::upper($activeEvent->location) }} ({{ Str::upper($activeEvent->city) }})
+            </div>
+        @else
+            <div class="inline-flex items-center gap-3 px-5 py-2 rounded-none bg-zinc-950/80 backdrop-blur border border-lime-400/50 text-lime-400 font-mono text-xs md:text-sm tracking-widest uppercase shadow-[0_0_15px_rgba(163,230,53,0.3)]">
+                <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+                SABATO 21 NOVEMBRE &bull; AREA 51 VIMERCATE
+            </div>
+        @endif
+
+        <!-- Prevendita Checkout Form -->
+        <div class="pt-4 max-w-xl mx-auto">
+            @if($activeEvent)
+                <form action="{{ route('checkout.process') }}" method="POST" class="bg-zinc-950/90 border border-lime-400/40 p-6 space-y-4 shadow-[0_0_25px_rgba(0,0,0,0.8)] backdrop-blur text-left">
+                    @csrf
+                    <input type="hidden" name="event_id" value="{{ $activeEvent->id }}">
+
+                    @if($activeEvent->flyer_path)
+                        @php
+                            $flyerUrl = $activeEvent->flyer_path;
+                            $flyerSrc = str_starts_with($flyerUrl, 'http') ? $flyerUrl : (str_starts_with($flyerUrl, 'storage/') || str_starts_with($flyerUrl, 'img/') ? asset($flyerUrl) : asset('storage/' . $flyerUrl));
+                        @endphp
+                        <img src="{{ $flyerSrc }}" class="w-full h-auto mb-4 border border-lime-400 shadow-[0_0_15px_rgba(163,230,53,0.4)]" alt="Official Event Flyer">
+                    @else
+                        <div class="w-full h-48 mb-4 border border-dashed border-lime-400/40 flex items-center justify-center bg-zinc-900/50">
+                            <span class="text-lime-400 font-mono tracking-widest text-xs uppercase">[ NOISE CARTEL FLYER PENDING ]</span>
+                        </div>
+                    @endif
+
+                    <div class="text-xs font-mono text-lime-400 uppercase tracking-widest text-center mb-2">// PREVENDITA ONLINE &bull; {{ number_format($activeEvent->price_cents / 100, 2) }} &euro;</div>
+                    <div>
+                        <label class="block font-mono text-xs text-zinc-300 uppercase tracking-wider mb-1">Il tuo Nome</label>
+                        <input type="text" name="name" required placeholder="NOME E COGNOME" class="w-full bg-black border border-zinc-800 rounded-none text-white px-4 py-3 focus:border-lime-400 focus:ring-lime-400 font-mono text-xs uppercase shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block font-mono text-xs text-zinc-300 uppercase tracking-wider mb-1">La tua Email</label>
+                        <input type="email" name="email" required placeholder="EMAIL PER INVIO QR CODE" class="w-full bg-black border border-zinc-800 rounded-none text-white px-4 py-3 focus:border-lime-400 focus:ring-lime-400 font-mono text-xs uppercase shadow-sm">
+                    </div>
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-4 bg-lime-500 hover:bg-lime-400 text-black border border-lime-300 rounded-none font-mono text-xs uppercase tracking-widest transition ease-in-out duration-150 font-extrabold shadow-[0_0_20px_rgba(163,230,53,0.6)] cursor-pointer">
+                            RISERVA IL TUO INGRESSO
+                        </button>
+                    </div>
+                </form>
+            @else
+                <div class="flex flex-wrap justify-center gap-6">
+                    <button type="submit" class="bg-lime-500 hover:bg-lime-400 text-black font-extrabold px-10 py-5 rounded-none uppercase tracking-widest shadow-[0_0_20px_rgba(163,230,53,0.6)] transition font-mono border border-lime-300 cursor-pointer">
+                        RISERVA IL TUO INGRESSO
+                    </button>
+                </div>
+            @endif
         </div>
     </div>
 </div>
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 space-y-28 md:space-y-36">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36 space-y-32 md:space-y-40">
     <!-- Progetto Preview -->
     @if(isset($progettoPage))
-        <div id="project" class="bg-zinc-950/90 backdrop-blur border border-zinc-900 rounded-xl p-8 md:p-16 space-y-6">
-            <h2 class="text-xs font-mono text-red-500 uppercase tracking-widest">Il Collettivo</h2>
-            <h3 class="text-3xl md:text-5xl font-black uppercase text-white">{{ $progettoPage->title }}</h3>
-            <p class="text-zinc-400 leading-relaxed text-base md:text-lg">{{ Str::limit($progettoPage->content, 320) }}</p>
-            <a href="{{ route('pages.show', 'progetto') }}" class="inline-block text-sm font-bold text-red-500 hover:underline pt-3 font-mono">Leggi la nostra storia &rarr;</a>
+        <div id="project" class="bg-zinc-950/90 border border-lime-400/40 rounded-none p-8 md:p-16 space-y-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] relative overflow-hidden backdrop-blur">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-lime-400/5 blur-3xl pointer-events-none"></div>
+            <h2 class="text-xs font-mono text-lime-400 uppercase tracking-widest">// {{ $progettoPage->title }}</h2>
+            <h3 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-white">{{ $progettoPage->title }}</h3>
+            <div class="text-zinc-300 leading-relaxed text-base md:text-lg font-mono uppercase tracking-wide max-h-24 overflow-hidden relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-8 after:bg-gradient-to-t after:from-black after:to-transparent">
+                {!! $progettoPage->content !!}
+            </div>
+            <a href="{{ route('pages.show', 'progetto') }}" class="inline-block text-sm font-bold text-lime-400 hover:text-lime-300 uppercase tracking-wider pt-3 font-mono transition">SCOPRI DI PIÙ &rarr;</a>
         </div>
     @endif
 
     <!-- Artists Grid (4) -->
     <div id="artists">
-        <div class="flex justify-between items-end mb-12 border-b border-zinc-900 pb-4">
-            <h2 class="text-2xl md:text-4xl font-black uppercase tracking-wider">Artisti in Evidenza</h2>
-            <a href="{{ route('artists.index') }}" class="text-red-500 hover:underline text-sm font-bold uppercase font-mono">Tutti gli artisti &rarr;</a>
+        <div class="flex justify-between items-end mb-12 border-b border-zinc-800 pb-4">
+            <h2 class="text-2xl md:text-4xl font-black uppercase tracking-wider text-white">ARTISTS</h2>
+            <a href="{{ route('artists.index') }}" class="text-lime-400 hover:text-lime-300 text-sm font-bold uppercase font-mono tracking-wider transition">ALL ARTISTS &rarr;</a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
             @foreach($artists as $artist)
-                <div class="bg-zinc-950/90 backdrop-blur border border-zinc-900 rounded-xl overflow-hidden text-center hover:border-red-600/50 transition p-8 space-y-5">
+                <div class="bg-zinc-950/90 border border-zinc-900 hover:border-lime-400/80 rounded-none overflow-hidden text-center transition p-8 space-y-5 shadow-[0_0_20px_rgba(0,0,0,0.6)] group hover:shadow-[0_0_25px_rgba(163,230,53,0.3)] backdrop-blur">
                     @if($artist->image)
-                        <img src="{{ asset($artist->image) }}" alt="{{ $artist->name }}" class="w-36 h-36 mx-auto rounded-full object-cover border-2 border-red-600 shadow-lg">
+                        <img src="{{ str_starts_with($artist->image, 'img/') || str_starts_with($artist->image, 'storage/') ? asset($artist->image) : asset('storage/' . $artist->image) }}" class="w-36 h-36 mx-auto rounded-none object-cover border-2 border-lime-400/60 group-hover:border-lime-400 transition shadow-[0_0_15px_rgba(163,230,53,0.3)]" alt="{{ $artist->name }}">
                     @else
-                        <div class="w-36 h-36 mx-auto rounded-full bg-zinc-900 flex items-center justify-center text-zinc-600 font-bold font-mono">URT</div>
+                        <div class="w-36 h-36 mx-auto rounded-none bg-zinc-900 border border-dashed border-lime-400/40 flex items-center justify-center text-lime-400 font-bold font-mono text-xl">
+                            {{ strtoupper(substr($artist->name, 0, 2)) }}
+                        </div>
                     @endif
                     <div class="space-y-2">
-                        <h3 class="text-xl font-bold text-white">
-                            <a href="{{ route('artists.show', $artist) }}" class="hover:text-red-500 transition">{{ $artist->name }}</a>
+                        <h3 class="text-xl font-bold uppercase text-white tracking-wider">
+                            <a href="{{ route('artists.show', $artist) }}" class="hover:text-lime-400 transition">{{ $artist->name }}</a>
                         </h3>
-                        <p class="text-xs text-red-500 font-mono uppercase tracking-wider">{{ $artist->role }}</p>
+                        <p class="text-xs text-lime-400 font-mono uppercase tracking-widest">{{ $artist->role }}</p>
                     </div>
                 </div>
             @endforeach
@@ -54,29 +116,29 @@
 
     <!-- News Grid (3) -->
     <div id="news">
-        <div class="flex justify-between items-end mb-12 border-b border-zinc-900 pb-4">
-            <h2 class="text-2xl md:text-4xl font-black uppercase tracking-wider">Ultime News</h2>
-            <a href="{{ route('news.index') }}" class="text-red-500 hover:underline text-sm font-bold uppercase font-mono">Tutte le news &rarr;</a>
+        <div class="flex justify-between items-end mb-12 border-b border-zinc-800 pb-4">
+            <h2 class="text-2xl md:text-4xl font-black uppercase tracking-wider text-white">NEWS</h2>
+            <a href="{{ route('news.index') }}" class="text-lime-400 hover:text-lime-300 text-sm font-bold uppercase font-mono tracking-wider transition">ALL NEWS &rarr;</a>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             @foreach($latestNews as $item)
-                <div class="bg-zinc-950/90 backdrop-blur border border-zinc-900 rounded-xl overflow-hidden flex flex-col justify-between hover:border-red-600/50 transition shadow-lg">
+                <div class="bg-zinc-950/90 border border-zinc-900 hover:border-lime-400/80 rounded-none overflow-hidden flex flex-col justify-between transition shadow-[0_0_20px_rgba(0,0,0,0.6)] group hover:shadow-[0_0_25px_rgba(163,230,53,0.3)] backdrop-blur">
                     <div>
                         @if($item->image)
-                            <img src="{{ asset($item->image) }}" alt="{{ $item->title }}" class="w-full h-56 object-cover">
+                            <img src="{{ str_starts_with($item->image, 'img/') || str_starts_with($item->image, 'storage/') ? asset($item->image) : asset('storage/' . $item->image) }}" class="w-full h-56 object-cover border-b border-zinc-900 group-hover:border-lime-400/50 transition" alt="{{ $item->title }}">
                         @else
-                            <div class="w-full h-56 bg-zinc-900 flex items-center justify-center text-zinc-700 font-bold font-mono">U.R.T. NEWS</div>
+                            <div class="w-full h-56 bg-zinc-900 border border-dashed border-lime-400/40 flex items-center justify-center text-lime-400 font-bold font-mono text-xl tracking-widest">NOISE CARTEL NEWS</div>
                         @endif
                         <div class="p-8 space-y-4">
-                            <span class="text-xs text-red-500 font-mono">{{ $item->published_at?->format('d.m.Y') }}</span>
-                            <h3 class="text-2xl font-bold text-white hover:text-red-500 transition">
+                            <span class="text-xs text-lime-400 font-mono tracking-widest">{{ $item->published_at?->format('d.m.Y') }}</span>
+                            <h3 class="text-2xl font-bold uppercase text-white tracking-tight hover:text-lime-400 transition">
                                 <a href="{{ route('news.show', $item) }}">{{ $item->title }}</a>
                             </h3>
-                            <p class="text-zinc-400 text-base leading-relaxed">{{ $item->excerpt }}</p>
+                            <p class="text-zinc-400 text-base leading-relaxed font-mono text-sm">{{ $item->excerpt }}</p>
                         </div>
                     </div>
                     <div class="p-8 pt-0">
-                        <a href="{{ route('news.show', $item) }}" class="text-sm font-bold text-red-500 hover:underline font-mono">Leggi tutto &rarr;</a>
+                        <a href="{{ route('news.show', $item) }}" class="text-sm font-bold text-lime-400 hover:text-lime-300 uppercase font-mono tracking-wider transition">READ MORE &rarr;</a>
                     </div>
                 </div>
             @endforeach

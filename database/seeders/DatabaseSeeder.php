@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\StaticPage;
 use App\Models\Artist;
 use App\Models\News;
+use App\Models\Event;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
@@ -19,43 +20,55 @@ class DatabaseSeeder extends Seeder
         Artist::truncate();
         StaticPage::truncate();
         User::truncate();
+        Event::truncate();
         DB::statement('PRAGMA foreign_keys = ON;');
 
         // Utente Amministratore
         User::updateOrCreate(
-            ['email' => 'admin@urt.art'],
+            ['email' => 'admin@noisecartel.it'],
             [
-                'name' => 'Admin URT',
+                'name' => 'Admin Noise Cartel',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
             ]
         );
 
+        // Evento Principale Prevendita (Area 51 Vimercate - 21 Novembre)
+        Event::create([
+            'title' => 'NOISE CARTEL - TEKNO NIGHT',
+            'city' => 'Vimercate',
+            'location' => 'Area 51',
+            'date' => '2026-11-21 22:00:00',
+            'price_cents' => 1500, // €15.00
+            'tickets_limit' => 300,
+            'is_active' => true,
+        ]);
+
         // Pagine Statiche
         StaticPage::updateOrCreate(
             ['key' => 'progetto'],
             [
-                'title' => 'IL PROGETTO U.R.T.',
-                'content' => 'Underground Remind Tek. URT, dalle radici dei "pirati delle macchinette" pronti a colpire. In un\'era tecnologica, vogliamo fare la differenza portando un messaggio positivo e sano. Crediamo in ciò che facciamo, guidati da passione e dedizione totali. Pronti alla riscossa verso nuovi mondi, vi presentiamo UNDERGROUND REMIND TEKNO',
+                'title' => 'IL PROGETTO NOISE CARTEL',
+                'content' => 'NOISE CARTEL IS AN EXPERIMENTAL FORMAT BORN FROM THE COLLABORATION OF OLD-SCHOOL UNDERGROUND ARTISTS. POWERED AND SUPPORTED BY TECHNOLOGIC (TNL) — THE HISTORIC RECORD LABEL CAPTAINED BY FABIOTEK, KOSMO, NICK 23, AND THE SOUND MINDS OF THE UNDERGROUND SCENE. OUR MISSION IS TO PROPAGATE RAW TEKNO CULTURE ACROSS ITALY AND EUROPE THROUGH ITINERANT EVENTS. THE JOURNEY STARTS ON NOVEMBER 21 AT AREA 51 IN VIMERCATE, BUT THE SOUND HAS NO BORDERS. EVERY DAY, EVERY TRACK, EVERY SET IS PURE TEKNO.',
             ]
         );
 
         StaticPage::updateOrCreate(
             ['key' => 'contatti'],
             [
-                'title' => 'CONTATTI & BOOKING',
+                'title' => 'CONTACTS & BOOKING',
                 'content' => 'Per booking, collaborazioni sound system e informazioni sui nostri raduni clandestini, contattaci via email o sui nostri canali social ufficiali.',
             ]
         );
 
-        // Artisti Reali
+        // 6 Artisti Ufficiali di NOISE CARTEL
         Artist::updateOrCreate(
-            ['slug' => 'tripmentaltek'],
+            ['slug' => 'fabiotek'],
             [
-                'name' => 'TRIPMENTALTEK',
-                'role' => 'DJ / Producer / Founder',
-                'bio' => 'Produttore musicale dal 2025, in arte TRIPMENTALTEK. Il nome nasce dall’unione di tre concetti che definiscono l\'identità artistica: Trip, Mental e Tek. Un nome che rappresenta un viaggio interiore, in cui la musica diventa un’esperienza capace di attraversare mente, corpo ed emozioni. Il mio approccio alla tekno non è soltanto musicale: è una ricerca continua di energia, libertà e connessione. Ogni set è pensato come un percorso in evoluzione, fatto di ritmi ipnotici, bassi profondi e atmosfere immersive che accompagnano il pubblico in un’esperienza collettiva, senza barriere. Founder di URT promuove la cultura underground attraverso il rispetto, la condivisione e la passione per il suono libero.',
-                'image' => 'img/logo.jpg',
+                'name' => 'FABIOTEK',
+                'role' => 'DJ / Producer / Live Performer',
+                'bio' => "DJ, producer e live performer con un background da polistrumentista. Attivo dal 1995, fonde istinto analogico e rigore tecnico nei suoi live-set utilizzando hardware puro. Founder & Captain di Technologic (TNL).",
+                'image' => 'img/fabiotek.jpg',
                 'social_links' => [
                     'soundcloud' => 'https://soundcloud.com',
                     'instagram' => 'https://instagram.com'
@@ -64,45 +77,69 @@ class DatabaseSeeder extends Seeder
         );
 
         Artist::updateOrCreate(
+            ['slug' => 'kosmo'],
+            [
+                'name' => 'KOSMO',
+                'role' => 'DJ / Producer',
+                'bio' => "Storico artista underground della scena tekno italiana, pioniere di sonorità mentali e frequenze estreme. Membro chiave di Technologic (TNL) e del cartello.",
+                'image' => 'img/logo.jpg',
+                'social_links' => [
+                    'soundcloud' => 'https://soundcloud.com'
+                ]
+            ]
+        );
+
+        Artist::updateOrCreate(
+            ['slug' => 'charlie'],
+            [
+                'name' => 'CHARLIE',
+                'role' => 'DJ / Producer',
+                'bio' => "Selettore e producer di stampo puramente analogico. Bassi profondi, ritmiche implacabili e attitudine intransigente.",
+                'image' => 'img/logo.jpg',
+                'social_links' => null
+            ]
+        );
+
+        Artist::updateOrCreate(
+            ['slug' => 'wildndrw'],
+            [
+                'name' => 'WILDNDRW',
+                'role' => 'DJ / Producer',
+                'bio' => "Forza motrice dietro i mixer del cartello, esplora le sfumature più oscure e ipnotiche della tekno underground.",
+                'image' => 'img/logo.jpg',
+                'social_links' => null
+            ]
+        );
+
+        Artist::updateOrCreate(
             ['slug' => 'rinascitek'],
             [
                 'name' => 'RINASCITEK',
                 'role' => 'DJ / Producer',
-                'bio' => 'DJ e producer nel collettivo. Attivo nel mixaggio dal 2013, nel 2023 ha iniziato a produrre tracce focalizzandosi sulla Tekno Tribe, caratterizzata da un\'energia travolgente.',
+                'bio' => "DJ e producer nel collettivo. Attivo nel mixaggio dal 2013, nel 2023 ha iniziato a produrre tracce focalizzandosi sulla Tekno Tribe, caratterizzata da un'energia travolgente.",
                 'image' => 'img/rinascitek.jpg',
                 'social_links' => null
             ]
         );
 
         Artist::updateOrCreate(
-            ['slug' => 'fabiotek'],
+            ['slug' => 'elam90'],
             [
-                'name' => 'FabioTek',
-                'role' => 'DJ / Producer / Live Performer',
-                'bio' => 'DJ, producer e live performer con un background da polistrumentista. Attivo dal 1995, fonde istinto analogico e rigore tecnico nei suoi live-set utilizzando hardware puro (come Elektron e sintetizzatori modulari).',
-                'image' => 'img/fabiotek.jpg',
+                'name' => 'ELAM90',
+                'role' => 'Live Performer / Producer',
+                'bio' => "Acid lines implacabili e distorsioni calibrate per sound system pesanti. Parte integrante del nucleo creativo di Technologic.",
+                'image' => 'img/logo.jpg',
                 'social_links' => null
             ]
         );
 
-        Artist::updateOrCreate(
-            ['slug' => 'rebecca'],
-            [
-                'name' => 'Rebecca',
-                'role' => 'Performer / Dancer',
-                'bio' => 'Definita la Power Girl del gruppo, partecipa dei progetti come ballerina e performer.',
-                'image' => 'img/rebecca.jpg',
-                'social_links' => null
-            ]
-        );
-
-        // News Reali
+        // News Ufficiali (Area 51 Vimercate)
         News::updateOrCreate(
-            ['slug' => 'sonic-collective-launch'],
+            ['slug' => 'noise-cartel-area-51-vimercate'],
             [
-                'title' => 'Sonic Collective Launch',
-                'excerpt' => 'U.R.T. — Sonic Collective — Est. 2024',
-                'content' => 'Costruiamo frequenze essenziali, architetture ritmiche pure e paesaggi sonori oltre il confine.',
+                'title' => 'NOISE CARTEL & AREA 51 VIMERCATE',
+                'excerpt' => 'SABATO 21 NOVEMBRE • IL DEBUTTO UFFICIALE',
+                'content' => "Il primo capitolo di NOISE CARTEL prende vita il 21 Novembre all'Area 51 di Vimercate. Un evento che unisce le menti storiche della scena underground italiana sotto il vessillo di Technologic (TNL). 150+ BPM, sound system di potenza inaudita e attitudine senza compromessi.",
                 'image' => 'img/news-launch.jpg',
                 'published_at' => now()
             ]

@@ -17,7 +17,7 @@
 
             <div class="bg-black border border-zinc-800 p-6 rounded-lg text-center space-y-2">
                 <span class="font-mono text-xs text-gray-400 uppercase tracking-wider">IP UNICI</span>
-                <div class="font-mono text-3xl font-bold text-red-500">{{ number_format($uniqueVisitors) }}</div>
+                <div class="font-mono text-3xl font-bold text-lime-400">{{ number_format($uniqueVisitors) }}</div>
             </div>
 
             <div class="bg-black border border-zinc-800 p-6 rounded-lg text-center space-y-2">

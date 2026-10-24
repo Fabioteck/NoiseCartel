@@ -4,7 +4,7 @@
             <h1 class="font-mono text-lg font-bold text-white uppercase tracking-wider">GESTIONE NEWS</h1>
             <div class="space-x-3">
                 <a href="{{ route('admin.dashboard') }}" class="font-mono text-xs text-gray-400 hover:text-white">← DASHBOARD</a>
-                <a href="{{ route('admin.news.create') }}" class="font-mono text-xs bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded uppercase tracking-wider transition">+ NUOVA NEWS</a>
+                <a href="{{ route('admin.news.create') }}" class="font-mono text-xs bg-lime-500 hover:bg-lime-400 text-white px-3 py-1.5 rounded uppercase tracking-wider transition">+ NUOVA NEWS</a>
             </div>
         </div>
 
@@ -24,10 +24,10 @@
                         </div>
                         <div class="flex items-center space-x-3 font-mono text-xs">
                             <a href="{{ route('admin.news.edit', $item) }}" class="text-gray-300 hover:text-white px-2 py-1 bg-zinc-900 border border-zinc-800 rounded">MODIFICA</a>
-                            <form action="{{ route('admin.news.destroy', $item) }}" method="POST" onsubmit="return confirm('Eliminare questa news?')">
+                            <form enctype="multipart/form-data" action="{{ route('admin.news.destroy', $item) }}" method="POST" onsubmit="return confirm('Eliminare questa news?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-red-400 hover:text-red-300 px-2 py-1 bg-red-950/30 border border-red-900/50 rounded">ELIMINA</button>
+                                <button type="submit" class="text-lime-300 hover:text-red-300 px-2 py-1 bg-zinc-900/30 border border-lime-600/50/50 rounded">ELIMINA</button>
                             </form>
                         </div>
                     </div>

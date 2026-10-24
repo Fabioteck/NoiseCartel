@@ -9,7 +9,7 @@
         </div>
 
         @if ($errors->any())
-            <div class="p-3 bg-red-950/50 border border-red-800 rounded text-red-400 font-mono text-xs">
+            <div class="p-3 bg-zinc-900/50 border border-lime-600 rounded text-lime-300 font-mono text-xs">
                 <ul class="list-disc list-inside space-y-1">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -18,13 +18,13 @@
             </div>
         @endif
 
-        <form action="{{ route('admin.pages.update', $page) }}" method="POST" id="page-form" class="space-y-6">
+        <form enctype="multipart/form-data" action="{{ route('admin.pages.update', $page) }}" method="POST" id="page-form" class="space-y-6">
             @csrf
             @method('PUT')
 
             <div>
                 <label for="title" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Titolo</label>
-                <input type="text" name="title" id="title" value="{{ old('title', $page->title) }}" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                <input type="text" name="title" id="title" value="{{ old('title', $page->title) }}" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
             </div>
 
             <div>
@@ -56,45 +56,45 @@
                 <div id="editor-container" class="bg-zinc-900 border border-zinc-800 rounded text-white font-mono text-sm min-h-[250px]"></div>
 
                 <!-- Raw HTML Textarea -->
-                <textarea name="content" id="content" rows="10" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm p-3 focus:border-red-600 focus:ring-0 hidden">{{ old('content', $page->content) }}</textarea>
+                <textarea name="content" id="content" rows="10" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm p-3 focus:border-lime-500 focus:ring-0 hidden">{{ old('content', $page->content) }}</textarea>
             </div>
 
             <div class="border-t border-zinc-800 pt-6 space-y-4">
-                <h3 class="font-mono text-xs text-red-500 uppercase tracking-widest font-bold">LINK COMMUNITY & CONTATTI DELLA CREW</h3>
+                <h3 class="font-mono text-xs text-lime-400 uppercase tracking-widest font-bold">LINK COMMUNITY & CONTATTI DELLA CREW</h3>
                 
                 <div>
                     <label for="whatsapp_1" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Link WhatsApp Community</label>
-                    <input type="url" name="whatsapp_1" id="whatsapp_1" value="{{ old('whatsapp_1', $page->meta_data['whatsapp_1'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                    <input type="url" name="whatsapp_1" id="whatsapp_1" value="{{ old('whatsapp_1', $page->meta_data['whatsapp_1'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
                 </div>
 
                 <div>
                     <label for="whatsapp_2" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Link WhatsApp Info</label>
-                    <input type="url" name="whatsapp_2" id="whatsapp_2" value="{{ old('whatsapp_2', $page->meta_data['whatsapp_2'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                    <input type="url" name="whatsapp_2" id="whatsapp_2" value="{{ old('whatsapp_2', $page->meta_data['whatsapp_2'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
                 </div>
 
                 <div>
                     <label for="website" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Sito Web Esterno</label>
-                    <input type="url" name="website" id="website" value="{{ old('website', $page->meta_data['website'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                    <input type="url" name="website" id="website" value="{{ old('website', $page->meta_data['website'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
                 </div>
 
                 <div>
                     <label for="instagram" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Profilo Instagram</label>
-                    <input type="url" name="instagram" id="instagram" value="{{ old('instagram', $page->meta_data['instagram'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                    <input type="url" name="instagram" id="instagram" value="{{ old('instagram', $page->meta_data['instagram'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
                 </div>
 
                 <div>
                     <label for="facebook" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Pagina Facebook</label>
-                    <input type="url" name="facebook" id="facebook" value="{{ old('facebook', $page->meta_data['facebook'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                    <input type="url" name="facebook" id="facebook" value="{{ old('facebook', $page->meta_data['facebook'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
                 </div>
 
                 <div>
                     <label for="phone" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Telefono</label>
-                    <input type="text" name="phone" id="phone" value="{{ old('phone', $page->meta_data['phone'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                    <input type="text" name="phone" id="phone" value="{{ old('phone', $page->meta_data['phone'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
                 </div>
             </div>
 
             <div class="flex justify-end pt-4">
-                <button type="submit" class="font-mono text-xs bg-red-600 hover:bg-red-700 text-white uppercase px-4 py-2 rounded tracking-wider transition">
+                <button type="submit" class="font-mono text-xs bg-lime-500 hover:bg-lime-400 text-white uppercase px-4 py-2 rounded tracking-wider transition">
                     AGGIORNA PAGINA
                 </button>
             </div>

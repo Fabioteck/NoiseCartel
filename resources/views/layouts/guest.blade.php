@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Underground Remind Tek') }}</title>
+        <title>Noise Cartel - Hard Sound System Culture</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
             body { font-family: 'Space Mono', monospace; background-color: #000; }
         </style>
     </head>
-    <body class="font-mono text-gray-100 bg-black antialiased selection:bg-red-600 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+    <body class="font-mono text-gray-100 bg-black antialiased selection:bg-lime-600 selection:text-black min-h-screen flex flex-col justify-between relative overflow-x-hidden">
         <!-- Global Interactive Particles Canvas -->
         <canvas id="particles" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
 
@@ -24,21 +24,20 @@
             @auth
             <header class="border-b border-zinc-800 bg-zinc-950/90 backdrop-blur sticky top-0 z-50">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                    <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-3 text-white uppercase font-mono tracking-wider">
-                        <img src="{{ asset('img/favicon-ready.png') }}" alt="U.R.T. Logo" class="h-8 w-8 object-contain">
-                        <span class="text-xs md:text-sm font-bold tracking-widest text-zinc-100">UNDERGROUND REMIND TEK</span>
+                    <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-3">
+                        <img src="{{ asset('img/logo.png') }}" class="h-8 md:h-10 w-auto" alt="Noise Cartel Logo">
                     </a>
 
                     <!-- Desktop Nav -->
                     <nav class="hidden md:flex items-center space-x-6 text-xs uppercase tracking-wider font-mono">
-                        <a href="{{ route('admin.dashboard') }}" class="hover:text-red-500 transition">Dashboard</a>
-                        <a href="{{ route('admin.artists.index') }}" class="hover:text-red-500 transition">Artisti</a>
-                        <a href="{{ route('admin.news.index') }}" class="hover:text-red-500 transition">News</a>
-                        <a href="{{ route('admin.pages.index') }}" class="hover:text-red-500 transition">Pagine</a>
+                        <a href="{{ route('admin.dashboard') }}" class="hover:text-lime-400 transition">Dashboard</a>
+                        <a href="{{ route('admin.artists.index') }}" class="hover:text-lime-400 transition">Artisti</a>
+                        <a href="{{ route('admin.news.index') }}" class="hover:text-lime-400 transition">News</a>
+                        <a href="{{ route('admin.pages.index') }}" class="hover:text-lime-400 transition">Pagine</a>
                         <a href="{{ route('home') }}" class="text-zinc-400 hover:text-white transition">Sito Pubblico</a>
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
-                            <button type="submit" class="text-red-500 hover:text-red-400 font-bold">Logout</button>
+                            <button type="submit" class="text-lime-400 hover:text-lime-300 font-bold">Logout</button>
                         </form>
                     </nav>
 
@@ -52,14 +51,14 @@
 
                 <!-- Mobile Nav Dropdown -->
                 <div id="admin-mobile-menu" class="hidden md:hidden bg-zinc-950/95 border-b border-zinc-800 px-4 pt-2 pb-4 space-y-2 text-xs uppercase font-mono">
-                    <a href="{{ route('admin.dashboard') }}" class="block py-2 text-zinc-200 hover:text-red-500">Dashboard</a>
-                    <a href="{{ route('admin.artists.index') }}" class="block py-2 text-zinc-200 hover:text-red-500">Artisti</a>
-                    <a href="{{ route('admin.news.index') }}" class="block py-2 text-zinc-200 hover:text-red-500">News</a>
-                    <a href="{{ route('admin.pages.index') }}" class="block py-2 text-zinc-200 hover:text-red-500">Pagine</a>
+                    <a href="{{ route('admin.dashboard') }}" class="block py-2 text-zinc-200 hover:text-lime-400">Dashboard</a>
+                    <a href="{{ route('admin.artists.index') }}" class="block py-2 text-zinc-200 hover:text-lime-400">Artisti</a>
+                    <a href="{{ route('admin.news.index') }}" class="block py-2 text-zinc-200 hover:text-lime-400">News</a>
+                    <a href="{{ route('admin.pages.index') }}" class="block py-2 text-zinc-200 hover:text-lime-400">Pagine</a>
                     <a href="{{ route('home') }}" class="block py-2 text-zinc-400 hover:text-white">Sito Pubblico</a>
                     <form method="POST" action="{{ route('logout') }}" class="block pt-2 border-t border-zinc-800">
                         @csrf
-                        <button type="submit" class="text-red-500 font-bold w-full text-left">Logout</button>
+                        <button type="submit" class="text-lime-400 font-bold w-full text-left">Logout</button>
                     </form>
                 </div>
             </header>
@@ -72,7 +71,7 @@
             </div>
 
             <footer class="border-t border-zinc-900 bg-black/90 py-4 text-center text-xs text-zinc-600 font-mono">
-                UNDERGROUND REMIND TEK Admin Console &copy; {{ date('Y') }}
+                &copy; 2026 NOISE CARTEL
             </footer>
         </div>
 
@@ -109,39 +108,66 @@
                         if (this.y < 0 || this.y > canvas.height) this.speedY = -this.speedY;
                     }
                     draw() {
-                        ctx.fillStyle = 'rgba(220, 38, 38, 0.4)';
+                        ctx.fillStyle = 'rgba(163, 230, 53, 0.4)';
                         ctx.beginPath();
                         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                         ctx.fill();
                     }
                 }
 
-                class Pacman {
+                class Ufo {
                     constructor() {
                         this.reset();
                     }
                     reset() {
-                        this.radius = 22;
-                        this.x = window.innerWidth + 50;
-                        this.y = Math.random() * (window.innerHeight - 100) + 50;
-                        this.speedX = 1.5;
+                        this.x = Math.random() * canvas.width;
+                        this.y = Math.random() * canvas.height;
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = 2 + Math.random() * 1.5;
+                        this.speedX = Math.cos(angle) * speed;
+                        this.speedY = Math.sin(angle) * speed;
+                        this.radius = 25;
                     }
                     update() {
-                        this.x -= this.speedX;
-                        if (this.x < -50) {
-                            this.reset();
-                        }
+                        this.x += this.speedX;
+                        this.y += this.speedY;
+
+                        if (this.x < 35 || this.x > canvas.width - 35) this.speedX = -this.speedX;
+                        if (this.y < 35 || this.y > canvas.height - 35) this.speedY = -this.speedY;
                     }
                     draw(frameCount) {
                         ctx.save();
                         ctx.translate(this.x, this.y);
-                        const mouthAngle = Math.abs(Math.sin(frameCount * 0.15)) * 0.45;
-                        ctx.fillStyle = 'rgba(220, 38, 38, 0.8)';
+
+                        // Saucer Body (Ellipse)
+                        ctx.fillStyle = 'rgba(163, 230, 53, 0.85)';
                         ctx.beginPath();
-                        ctx.arc(0, 0, this.radius, Math.PI + mouthAngle, Math.PI - mouthAngle, false);
-                        ctx.lineTo(0, 0);
+                        ctx.ellipse(0, 4, 30, 9, 0, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Saucer Rim
+                        ctx.strokeStyle = 'rgba(163, 230, 53, 1)';
+                        ctx.lineWidth = 1.5;
+                        ctx.stroke();
+
+                        // Dome (Semicircle)
+                        ctx.fillStyle = 'rgba(163, 230, 53, 0.45)';
+                        ctx.beginPath();
+                        ctx.arc(0, -2, 12, Math.PI, 0, false);
                         ctx.closePath();
                         ctx.fill();
+                        ctx.strokeStyle = 'rgba(163, 230, 53, 0.9)';
+                        ctx.stroke();
+
+                        // Pulsing lights underneath
+                        const pulse = Math.abs(Math.sin(frameCount * 0.15)) * 0.5 + 0.5;
+                        ctx.fillStyle = `rgba(163, 230, 53, ${pulse})`;
+                        for (let i = -16; i <= 16; i += 16) {
+                            ctx.beginPath();
+                            ctx.arc(i, 8, 2.5, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
                         ctx.restore();
                     }
                 }
@@ -150,7 +176,7 @@
                     particlesArray.push(new Particle());
                 }
 
-                const pacman = new Pacman();
+                const ufo = new Ufo();
                 let frameCount = 0;
 
                 function animate() {
@@ -161,17 +187,17 @@
                         particlesArray[i].update();
                         particlesArray[i].draw();
 
-                        const dx = particlesArray[i].x - pacman.x;
-                        const dy = particlesArray[i].y - pacman.y;
+                        const dx = particlesArray[i].x - ufo.x;
+                        const dy = particlesArray[i].y - ufo.y;
                         const distance = Math.sqrt(dx * dx + dy * dy);
-                        if (distance < pacman.radius + particlesArray[i].size) {
+                        if (distance < ufo.radius + particlesArray[i].size) {
                             particlesArray[i].x = Math.random() * canvas.width;
                             particlesArray[i].y = Math.random() * canvas.height;
                         }
                     }
 
-                    pacman.update();
-                    pacman.draw(frameCount);
+                    ufo.update();
+                    ufo.draw(frameCount);
 
                     requestAnimationFrame(animate);
                 }

@@ -5,10 +5,13 @@ use App\Http\Controllers\ArtistController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\StaticPageController;
 use App\Http\Controllers\TelemetryController;
+use App\Http\Controllers\PrevenditaController;
 use App\Http\Controllers\Admin\AdminArtistController;
 use App\Http\Controllers\Admin\AdminNewsController;
 use App\Http\Controllers\Admin\AdminPageController;
 use App\Http\Controllers\Admin\AdminStatsController;
+use App\Http\Controllers\Admin\AdminEventController;
+use App\Http\Controllers\Admin\AdminTicketController;
 use App\Http\Controllers\Admin\MediaUploadController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +24,13 @@ Route::get('/news/{news}', [NewsController::class, 'show'])->name('news.show');
 Route::get('/pagine/{page}', [StaticPageController::class, 'show'])->name('pages.show');
 Route::post('/telemetry/ping', [TelemetryController::class, 'ping'])->name('telemetry.ping');
 
+// Prevendita Biglietti Routes (New Architecture)
+Route::post('/checkout', [PrevenditaController::class, 'process'])->name('checkout.process');
+Route::get('/checkout/riepilogo', [PrevenditaController::class, 'riepilogo'])->name('checkout.riepilogo');
+Route::post('/checkout/pay', [PrevenditaController::class, 'pay'])->name('checkout.pay');
+Route::get('/checkout/success', [PrevenditaController::class, 'success'])->name('checkout.success');
+Route::post('/webhook/stripe', [PrevenditaController::class, 'webhook'])->name('checkout.webhook');
+
 // Admin Routes (Breeze Auth & Verified)
 Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
@@ -28,7 +38,11 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     })->name('dashboard');
 
     Route::get('/stats', [AdminStatsController::class, 'index'])->name('stats.index');
+    Route::get('/check-in/{ticket_code}', [PrevenditaController::class, 'checkIn'])->name('checkin');
+    Route::get('/tickets', [AdminTicketController::class, 'index'])->name('tickets.index');
+    Route::get('/tickets/{stripe_session_id}', [AdminTicketController::class, 'show'])->name('tickets.show');
     Route::post('/media/upload', [MediaUploadController::class, 'upload'])->name('media.upload');
+    Route::resource('events', AdminEventController::class);
     Route::resource('artists', AdminArtistController::class);
     Route::resource('news', AdminNewsController::class);
     

@@ -6,7 +6,7 @@
         </div>
 
         @if ($errors->any())
-            <div class="p-3 bg-red-950/50 border border-red-800 rounded text-red-400 font-mono text-xs">
+            <div class="p-3 bg-zinc-900/50 border border-lime-600 rounded text-lime-300 font-mono text-xs">
                 <ul class="list-disc list-inside space-y-1">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -15,23 +15,23 @@
             </div>
         @endif
 
-        <form action="{{ route('admin.artists.update', $artist) }}" method="POST" class="space-y-4">
+        <form enctype="multipart/form-data" action="{{ route('admin.artists.update', $artist) }}" method="POST" class="space-y-4">
             @csrf
             @method('PUT')
 
             <div>
                 <label for="name" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Nome</label>
-                <input type="text" name="name" id="name" value="{{ old('name', $artist->name) }}" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                <input type="text" name="name" id="name" value="{{ old('name', $artist->name) }}" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
             </div>
 
             <div>
                 <label for="role" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Ruolo</label>
-                <input type="text" name="role" id="role" value="{{ old('role', $artist->role) }}" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                <input type="text" name="role" id="role" value="{{ old('role', $artist->role) }}" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
             </div>
 
             <div>
                 <label for="bio" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Biografia</label>
-                <textarea name="bio" id="bio" rows="5" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">{{ old('bio', $artist->bio) }}</textarea>
+                <textarea name="bio" id="bio" rows="5" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">{{ old('bio', $artist->bio) }}</textarea>
             </div>
 
             <div>
@@ -52,36 +52,36 @@
             </div>
 
             <div class="border-t border-zinc-800 pt-4 space-y-4">
-                <h3 class="font-mono text-xs text-red-500 uppercase tracking-widest font-bold">LINK SOCIAL ARTISTA (OPZIONALI)</h3>
+                <h3 class="font-mono text-xs text-lime-400 uppercase tracking-widest font-bold">LINK SOCIAL ARTISTA (OPZIONALI)</h3>
                 
                 <div>
                     <label for="soundcloud" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">SoundCloud URL</label>
-                    <input type="url" name="soundcloud" id="soundcloud" value="{{ old('soundcloud', $artist->social_links['soundcloud'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                    <input type="url" name="soundcloud" id="soundcloud" value="{{ old('soundcloud', $artist->social_links['soundcloud'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
                 </div>
 
                 <div>
                     <label for="spotify" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Spotify URL</label>
-                    <input type="url" name="spotify" id="spotify" value="{{ old('spotify', $artist->social_links['spotify'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                    <input type="url" name="spotify" id="spotify" value="{{ old('spotify', $artist->social_links['spotify'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
                 </div>
 
                 <div>
                     <label for="youtube" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">YouTube URL</label>
-                    <input type="url" name="youtube" id="youtube" value="{{ old('youtube', $artist->social_links['youtube'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                    <input type="url" name="youtube" id="youtube" value="{{ old('youtube', $artist->social_links['youtube'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
                 </div>
 
                 <div>
                     <label for="instagram" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Instagram URL</label>
-                    <input type="url" name="instagram" id="instagram" value="{{ old('instagram', $artist->social_links['instagram'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                    <input type="url" name="instagram" id="instagram" value="{{ old('instagram', $artist->social_links['instagram'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
                 </div>
 
                 <div>
                     <label for="facebook" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Facebook URL</label>
-                    <input type="url" name="facebook" id="facebook" value="{{ old('facebook', $artist->social_links['facebook'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-red-600 focus:ring-0">
+                    <input type="url" name="facebook" id="facebook" value="{{ old('facebook', $artist->social_links['facebook'] ?? '') }}" class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
                 </div>
             </div>
 
             <div class="flex justify-end pt-2">
-                <button type="submit" class="font-mono text-xs bg-red-600 hover:bg-red-700 text-white uppercase px-4 py-2 rounded tracking-wider transition">
+                <button type="submit" class="font-mono text-xs bg-lime-500 hover:bg-lime-400 text-white uppercase px-4 py-2 rounded tracking-wider transition">
                     AGGIORNA ARTISTA
                 </button>
             </div>
