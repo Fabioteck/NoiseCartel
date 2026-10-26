@@ -29,6 +29,7 @@ Route::post('/checkout', [PrevenditaController::class, 'process'])->name('checko
 Route::get('/checkout/riepilogo', [PrevenditaController::class, 'riepilogo'])->name('checkout.riepilogo');
 Route::post('/checkout/pay', [PrevenditaController::class, 'pay'])->name('checkout.pay');
 Route::get('/checkout/success', [PrevenditaController::class, 'success'])->name('checkout.success');
+Route::get('/checkout/paypal/success', [PrevenditaController::class, 'paypalSuccess'])->name('checkout.paypal.success');
 Route::post('/webhook/stripe', [PrevenditaController::class, 'webhook'])->name('checkout.webhook');
 
 // Admin Routes (Breeze Auth & Verified)
@@ -41,6 +42,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::get('/check-in/{ticket_code}', [PrevenditaController::class, 'checkIn'])->name('checkin');
     Route::get('/tickets', [AdminTicketController::class, 'index'])->name('tickets.index');
     Route::get('/tickets/{stripe_session_id}', [AdminTicketController::class, 'show'])->name('tickets.show');
+    Route::delete('/tickets/{stripe_session_id}', [AdminTicketController::class, 'destroy'])->name('tickets.destroy');
     Route::post('/media/upload', [MediaUploadController::class, 'upload'])->name('media.upload');
     Route::resource('events', AdminEventController::class);
     Route::resource('artists', AdminArtistController::class);

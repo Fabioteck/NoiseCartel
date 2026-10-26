@@ -31,9 +31,15 @@ class AdminEventController extends Controller
             'tickets_limit' => 'required|integer|min:1',
             'flyer' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
             'is_active' => 'nullable|boolean',
+            'prenotazioni_attive' => 'nullable|boolean',
+            'accetta_stripe' => 'nullable|boolean',
+            'accetta_paypal' => 'nullable|boolean',
         ]);
 
         $validated['is_active'] = $request->has('is_active');
+        $validated['prenotazioni_attive'] = $request->has('prenotazioni_attive');
+        $validated['accetta_stripe'] = $request->has('accetta_stripe');
+        $validated['accetta_paypal'] = $request->has('accetta_paypal');
 
         if ($request->hasFile('flyer')) {
             $path = $request->file('flyer')->store('flyers', 'public');
@@ -61,9 +67,15 @@ class AdminEventController extends Controller
             'tickets_limit' => 'required|integer|min:1',
             'flyer' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
             'is_active' => 'nullable|boolean',
+            'prenotazioni_attive' => 'nullable|boolean',
+            'accetta_stripe' => 'nullable|boolean',
+            'accetta_paypal' => 'nullable|boolean',
         ]);
 
         $validated['is_active'] = $request->has('is_active');
+        $validated['prenotazioni_attive'] = $request->has('prenotazioni_attive');
+        $validated['accetta_stripe'] = $request->has('accetta_stripe');
+        $validated['accetta_paypal'] = $request->has('accetta_paypal');
 
         if ($request->hasFile('flyer')) {
             if ($event->flyer_path) {

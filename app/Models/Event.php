@@ -19,11 +19,17 @@ class Event extends Model
         'tickets_limit',
         'flyer_path',
         'is_active',
+        'prenotazioni_attive',
+        'accetta_stripe',
+        'accetta_paypal',
     ];
 
     protected $casts = [
         'date' => 'datetime',
         'is_active' => 'boolean',
+        'prenotazioni_attive' => 'boolean',
+        'accetta_stripe' => 'boolean',
+        'accetta_paypal' => 'boolean',
     ];
 
     public function tickets(): HasMany

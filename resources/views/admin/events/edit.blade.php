@@ -66,6 +66,21 @@
                 <label for="is_active" class="text-xs text-zinc-300 uppercase tracking-wider font-bold">Imposta come Evento Attivo in Evidenza (Hero)</label>
             </div>
 
+            <div class="flex items-center space-x-3 pt-2">
+                <input type="checkbox" name="prenotazioni_attive" id="prenotazioni_attive" value="1" {{ old('prenotazioni_attive', $event->prenotazioni_attive) ? 'checked' : '' }} class="bg-black border-zinc-800 text-lime-500 focus:ring-lime-400 w-5 h-5">
+                <label for="prenotazioni_attive" class="text-xs text-zinc-300 uppercase tracking-wider font-bold">Abilita Prenotazioni Online (Form attivo in home)</label>
+            </div>
+
+            <div class="flex items-center space-x-3 pt-2">
+                <input type="checkbox" name="accetta_stripe" id="accetta_stripe" value="1" {{ old('accetta_stripe', $event->accetta_stripe) ? 'checked' : '' }} class="bg-black border-zinc-800 text-lime-500 focus:ring-lime-400 w-5 h-5">
+                <label for="accetta_stripe" class="text-xs text-zinc-300 uppercase tracking-wider font-bold">Accetta Pagamenti con Carta (Stripe)</label>
+            </div>
+
+            <div class="flex items-center space-x-3 pt-2">
+                <input type="checkbox" name="accetta_paypal" id="accetta_paypal" value="1" {{ old('accetta_paypal', $event->accetta_paypal) ? 'checked' : '' }} class="bg-black border-zinc-800 text-lime-500 focus:ring-lime-400 w-5 h-5">
+                <label for="accetta_paypal" class="text-xs text-zinc-300 uppercase tracking-wider font-bold">Accetta Pagamenti con PayPal</label>
+            </div>
+
             <div class="pt-4">
                 <button type="submit" class="w-full py-4 bg-lime-500 hover:bg-lime-400 text-black font-extrabold uppercase tracking-widest transition shadow-[0_0_20px_rgba(163,230,53,0.6)]">
                     AGGIORNA EVENTO

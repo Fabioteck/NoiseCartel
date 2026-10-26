@@ -31,37 +31,83 @@
         <!-- Prevendita Checkout Form -->
         <div class="pt-4 max-w-xl mx-auto">
             @if($activeEvent)
-                <form action="{{ route('checkout.process') }}" method="POST" class="bg-zinc-950/90 border border-lime-400/40 p-6 space-y-4 shadow-[0_0_25px_rgba(0,0,0,0.8)] backdrop-blur text-left">
-                    @csrf
-                    <input type="hidden" name="event_id" value="{{ $activeEvent->id }}">
+                @php
+                    $soldTicketsCount = $activeEvent->tickets()->count();
+                @endphp
 
-                    @if($activeEvent->flyer_path)
-                        @php
-                            $flyerUrl = $activeEvent->flyer_path;
-                            $flyerSrc = str_starts_with($flyerUrl, 'http') ? $flyerUrl : (str_starts_with($flyerUrl, 'storage/') || str_starts_with($flyerUrl, 'img/') ? asset($flyerUrl) : asset('storage/' . $flyerUrl));
-                        @endphp
-                        <img src="{{ $flyerSrc }}" class="w-full h-auto mb-4 border border-lime-400 shadow-[0_0_15px_rgba(163,230,53,0.4)]" alt="Official Event Flyer">
-                    @else
-                        <div class="w-full h-48 mb-4 border border-dashed border-lime-400/40 flex items-center justify-center bg-zinc-900/50">
-                            <span class="text-lime-400 font-mono tracking-widest text-xs uppercase">[ NOISE CARTEL FLYER PENDING ]</span>
+                @if(!$activeEvent->prenotazioni_attive)
+                    <div class="bg-zinc-950/90 border border-red-500/80 p-6 space-y-4 shadow-[0_0_30px_rgba(239,68,68,0.3)] backdrop-blur text-left">
+                        @if($activeEvent->flyer_path)
+                            @php
+                                $flyerUrl = $activeEvent->flyer_path;
+                                $flyerSrc = str_starts_with($flyerUrl, 'http') ? $flyerUrl : (str_starts_with($flyerUrl, 'storage/') || str_starts_with($flyerUrl, 'img/') ? asset($flyerUrl) : asset('storage/' . $flyerUrl));
+                            @endphp
+                            <img src="{{ $flyerSrc }}" class="w-full h-auto mb-4 border border-lime-400 shadow-[0_0_15px_rgba(163,230,53,0.4)]" alt="Official Event Flyer">
+                        @else
+                            <div class="w-full h-48 mb-4 border border-dashed border-lime-400/40 flex items-center justify-center bg-zinc-900/50">
+                                <span class="text-lime-400 font-mono tracking-widest text-xs uppercase">[ NOISE CARTEL FLYER PENDING ]</span>
+                            </div>
+                        @endif
+
+                        <div class="bg-red-950/50 border border-red-500/50 p-4 space-y-2 text-center">
+                            <div class="text-lg font-black font-mono text-red-500 tracking-widest uppercase">
+                                // PRENOTAZIONI ONLINE CHIUSE
+                            </div>
+                            <p class="text-xs font-mono text-zinc-300 uppercase tracking-wider">
+                                Le prevendite per "{{ $activeEvent->title }}" sono attualmente disabilitate.
+                            </p>
                         </div>
-                    @endif
 
-                    <div class="text-xs font-mono text-lime-400 uppercase tracking-widest text-center mb-2">// PREVENDITA ONLINE &bull; {{ number_format($activeEvent->price_cents / 100, 2) }} &euro;</div>
-                    <div>
-                        <label class="block font-mono text-xs text-zinc-300 uppercase tracking-wider mb-1">Il tuo Nome</label>
-                        <input type="text" name="name" required placeholder="NOME E COGNOME" class="w-full bg-black border border-zinc-800 rounded-none text-white px-4 py-3 focus:border-lime-400 focus:ring-lime-400 font-mono text-xs uppercase shadow-sm">
+                        @if($activeEvent->flyer_path)
+                            <div class="pt-2">
+                                <a href="{{ $flyerSrc }}" download class="block w-full py-4 bg-lime-500 hover:bg-lime-400 text-black border border-lime-300 rounded-none font-mono text-xs uppercase tracking-widest transition ease-in-out duration-150 font-extrabold shadow-[0_0_20px_rgba(163,230,53,0.6)] cursor-pointer text-center">
+                                    SCARICA LA LOCANDINA
+                                </a>
+                            </div>
+                        @endif
                     </div>
-                    <div>
-                        <label class="block font-mono text-xs text-zinc-300 uppercase tracking-wider mb-1">La tua Email</label>
-                        <input type="email" name="email" required placeholder="EMAIL PER INVIO QR CODE" class="w-full bg-black border border-zinc-800 rounded-none text-white px-4 py-3 focus:border-lime-400 focus:ring-lime-400 font-mono text-xs uppercase shadow-sm">
+                @elseif($soldTicketsCount >= $activeEvent->tickets_limit)
+                    <div class="bg-zinc-950/90 border border-red-600 p-8 space-y-4 shadow-[0_0_35px_rgba(239,68,68,0.5)] backdrop-blur text-center">
+                        <div class="text-2xl font-black font-mono text-red-500 tracking-widest uppercase animate-pulse">
+                            // SERATA SOLD OUT - CAPIENZA MASSIMA RAGGIUNTA
+                        </div>
+                        <p class="text-xs font-mono text-zinc-300 uppercase tracking-wider">
+                            Capienza esaurita ({{ $soldTicketsCount }}/{{ $activeEvent->tickets_limit }} biglietti). Ci vediamo sotto cassa (salvo disponibilità limitata all'ingresso).
+                        </p>
                     </div>
-                    <div class="pt-2">
-                        <button type="submit" class="w-full py-4 bg-lime-500 hover:bg-lime-400 text-black border border-lime-300 rounded-none font-mono text-xs uppercase tracking-widest transition ease-in-out duration-150 font-extrabold shadow-[0_0_20px_rgba(163,230,53,0.6)] cursor-pointer">
-                            RISERVA IL TUO INGRESSO
-                        </button>
-                    </div>
-                </form>
+                @else
+                    <form action="{{ route('checkout.process') }}" method="POST" class="bg-zinc-950/90 border border-lime-400/40 p-6 space-y-4 shadow-[0_0_25px_rgba(0,0,0,0.8)] backdrop-blur text-left">
+                        @csrf
+                        <input type="hidden" name="event_id" value="{{ $activeEvent->id }}">
+
+                        @if($activeEvent->flyer_path)
+                            @php
+                                $flyerUrl = $activeEvent->flyer_path;
+                                $flyerSrc = str_starts_with($flyerUrl, 'http') ? $flyerUrl : (str_starts_with($flyerUrl, 'storage/') || str_starts_with($flyerUrl, 'img/') ? asset($flyerUrl) : asset('storage/' . $flyerUrl));
+                            @endphp
+                            <img src="{{ $flyerSrc }}" class="w-full h-auto mb-4 border border-lime-400 shadow-[0_0_15px_rgba(163,230,53,0.4)]" alt="Official Event Flyer">
+                        @else
+                            <div class="w-full h-48 mb-4 border border-dashed border-lime-400/40 flex items-center justify-center bg-zinc-900/50">
+                                <span class="text-lime-400 font-mono tracking-widest text-xs uppercase">[ NOISE CARTEL FLYER PENDING ]</span>
+                            </div>
+                        @endif
+
+                        <div class="text-xs font-mono text-lime-400 uppercase tracking-widest text-center mb-2">// PREVENDITA ONLINE &bull; {{ number_format($activeEvent->price_cents / 100, 2) }} &euro;</div>
+                        <div>
+                            <label class="block font-mono text-xs text-zinc-300 uppercase tracking-wider mb-1">Il tuo Nome</label>
+                            <input type="text" name="name" required placeholder="NOME E COGNOME" class="w-full bg-black border border-zinc-800 rounded-none text-white px-4 py-3 focus:border-lime-400 focus:ring-lime-400 font-mono text-xs uppercase shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs text-zinc-300 uppercase tracking-wider mb-1">La tua Email</label>
+                            <input type="email" name="email" required placeholder="EMAIL PER INVIO QR CODE" class="w-full bg-black border border-zinc-800 rounded-none text-white px-4 py-3 focus:border-lime-400 focus:ring-lime-400 font-mono text-xs uppercase shadow-sm">
+                        </div>
+                        <div class="pt-2">
+                            <button type="submit" class="w-full py-4 bg-lime-500 hover:bg-lime-400 text-black border border-lime-300 rounded-none font-mono text-xs uppercase tracking-widest transition ease-in-out duration-150 font-extrabold shadow-[0_0_20px_rgba(163,230,53,0.6)] cursor-pointer">
+                                RISERVA IL TUO INGRESSO
+                            </button>
+                        </div>
+                    </form>
+                @endif
             @else
                 <div class="flex flex-wrap justify-center gap-6">
                     <button type="submit" class="bg-lime-500 hover:bg-lime-400 text-black font-extrabold px-10 py-5 rounded-none uppercase tracking-widest shadow-[0_0_20px_rgba(163,230,53,0.6)] transition font-mono border border-lime-300 cursor-pointer">

@@ -71,11 +71,37 @@
                 <textarea name="note" rows="3" placeholder="Eventuali annotazioni..." class="w-full bg-black border border-zinc-800 text-white text-xs p-3 focus:border-lime-400 focus:ring-lime-400 font-mono uppercase"></textarea>
             </div>
 
-            <div class="pt-4">
-                <button type="submit" class="w-full py-4 bg-lime-500 hover:bg-lime-400 text-black font-extrabold uppercase tracking-widest transition shadow-[0_0_20px_rgba(163,230,53,0.6)] cursor-pointer text-xs">
-                    PAGA ORA CON STRIPE &rarr;
-                </button>
+            <div class="space-y-3">
+                <label class="block text-xs text-zinc-300 uppercase tracking-wider font-bold">Metodo di Pagamento</label>
+                @if(!$event->accetta_stripe && !$event->accetta_paypal)
+                    <div class="p-4 bg-zinc-900 border border-red-600 text-red-400 text-xs text-center uppercase font-mono">
+                        // PAGAMENTI ONLINE TEMPORANEAMENTE DISABILITATI PER QUESTO EVENTO
+                    </div>
+                @else
+                    <div class="grid grid-cols-1 @if($event->accetta_stripe && $event->accetta_paypal) md:grid-cols-2 @endif gap-4">
+                        @if($event->accetta_stripe)
+                            <label class="flex items-center space-x-3 p-4 bg-black border {{ $event->accetta_stripe && !$event->accetta_paypal ? 'border-lime-400' : 'border-lime-400' }} cursor-pointer transition gateway-label" id="label-stripe">
+                                <input type="radio" name="payment_gateway" value="stripe" checked class="text-lime-500 focus:ring-lime-400 bg-black border-zinc-800">
+                                <span class="text-xs text-white font-mono uppercase font-bold">Carta (Stripe)</span>
+                            </label>
+                        @endif
+                        @if($event->accetta_paypal)
+                            <label class="flex items-center space-x-3 p-4 bg-black border {{ !$event->accetta_stripe && $event->accetta_paypal ? 'border-lime-400' : 'border-zinc-800' }} cursor-pointer transition gateway-label" id="label-paypal">
+                                <input type="radio" name="payment_gateway" value="paypal" {{ !$event->accetta_stripe ? 'checked' : '' }} class="text-lime-500 focus:ring-lime-400 bg-black border-zinc-800">
+                                <span class="text-xs text-white font-mono uppercase font-bold">PayPal</span>
+                            </label>
+                        @endif
+                    </div>
+                @endif
             </div>
+
+            @if($event->accetta_stripe || $event->accetta_paypal)
+                <div class="pt-4">
+                    <button type="submit" id="submit-btn" class="w-full py-4 bg-lime-500 hover:bg-lime-400 text-black font-extrabold uppercase tracking-widest transition shadow-[0_0_20px_rgba(163,230,53,0.6)] cursor-pointer text-xs">
+                        PAGA ORA CON {{ $event->accetta_stripe ? 'STRIPE' : 'PAYPAL' }} &rarr;
+                    </button>
+                </div>
+            @endif
         </form>
     </div>
 </div>
@@ -87,6 +113,11 @@
         const prezzoTotaleSpan = document.getElementById('prezzo-totale');
         const prezzoBaseEl = document.getElementById('prezzo-base');
         const basePrice = parseFloat(prezzoBaseEl.getAttribute('data-price')) || 15.00;
+
+        const gatewayRadios = document.querySelectorAll('input[name="payment_gateway"]');
+        const submitBtn = document.getElementById('submit-btn');
+        const labelStripe = document.getElementById('label-stripe');
+        const labelPaypal = document.getElementById('label-paypal');
 
         function calcolaTotale() {
             const qty = parseInt(quantitaSelect.value) || 1;
@@ -100,6 +131,22 @@
             const total = unitPrice * qty;
             prezzoTotaleSpan.textContent = total.toFixed(2);
         }
+
+        gatewayRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'paypal') {
+                    submitBtn.innerHTML = 'PAGA ORA CON PAYPAL &rarr;';
+                    labelPaypal.classList.add('border-lime-400');
+                    labelStripe.classList.remove('border-lime-400');
+                    labelStripe.classList.add('border-zinc-800');
+                } else {
+                    submitBtn.innerHTML = 'PAGA ORA CON STRIPE &rarr;';
+                    labelStripe.classList.add('border-lime-400');
+                    labelPaypal.classList.remove('border-lime-400');
+                    labelPaypal.classList.add('border-zinc-800');
+                }
+            });
+        });
 
         quantitaSelect.addEventListener('change', calcolaTotale);
         tariffaSelect.addEventListener('change', calcolaTotale);

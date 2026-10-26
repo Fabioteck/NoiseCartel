@@ -15,7 +15,19 @@
                 <div class="space-y-3">
                     <p class="text-zinc-400">TARIFFA: <span class="text-lime-400 font-bold uppercase">{{ $primaryTicket->tipo_tariffa ?? 'INTERO' }}</span></p>
                     <p class="text-zinc-400">TOTALE PAGATO: <span class="text-white font-bold">{{ number_format(($primaryTicket->prezzo_totale ?? 0) / 100, 2) }} &euro;</span></p>
-                    <p class="text-zinc-400">STRIPE SESSION: <span class="text-zinc-500 text-[10px]">{{ $stripe_session_id }}</span></p>
+                    <p class="text-zinc-400">TRANSAZIONE ID: <span class="text-zinc-500 text-[10px]">{{ $stripe_session_id }}</span></p>
+                    
+                    @php
+                        $isPaypal = str_starts_with($stripe_session_id, 'pp_');
+                        $externalUrl = $isPaypal 
+                            ? 'https://www.paypal.com/activity/payment/' . str_replace('pp_', '', $stripe_session_id) 
+                            : 'https://dashboard.stripe.com/payments/' . $stripe_session_id;
+                    @endphp
+                    <div class="pt-2">
+                        <a href="{{ $externalUrl }}" target="_blank" class="inline-flex items-center gap-2 px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-lime-400 border border-lime-400/50 text-[10px] font-bold uppercase tracking-wider transition">
+                            <span>VERIFICA SU CONSOLE {{ $isPaypal ? 'PAYPAL' : 'STRIPE' }} &rarr;</span>
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -58,6 +70,17 @@
                         </div>
                     @endforeach
                 </div>
+            </div>
+
+            <div class="border-t border-zinc-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <span class="text-xs text-red-400 uppercase">// ZONA PERICOLO AMMINISTRATIVA</span>
+                <form action="{{ route('admin.tickets.destroy', $stripe_session_id) }}" method="POST" onsubmit="return confirm('ATTENZIONE: Vuoi davvero invalidare e rimuovere definitivamente questa transazione e tutti i pass associati?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="px-4 py-2 bg-red-950 hover:bg-red-900 text-red-400 border border-red-600/60 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                        ANNULLA / INVALIDA TRANSAZIONE
+                    </button>
+                </form>
             </div>
         </div>
     </div>
