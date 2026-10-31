@@ -3,15 +3,15 @@
 namespace App\Exports;
 
 use App\Models\Ticket;
-use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
-class TicketsExport implements FromCollection, WithHeadings, WithMapping
+class TicketsExport implements FromQuery, WithHeadings, WithMapping
 {
-    public function collection()
+    public function query()
     {
-        return Ticket::with('event')->orderBy('created_at', 'desc')->get();
+        return Ticket::with('event')->orderBy('created_at', 'desc');
     }
 
     public function headings(): array

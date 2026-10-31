@@ -12,14 +12,14 @@
                 // NOISE CARTEL
             </h1>
             <p style="color: #a1a1aa; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin: 5px 0 0 0;">
-                Hard Sound System Culture &bull; Area 51 Vimercate
+                Hard Sound System Culture • Area 51 Vimercate
             </p>
         </div>
 
         <!-- Main Confirmation Title -->
         <div style="background-color: {{ ($ticket->status ?? 'pagato') === 'prenotato' ? 'rgba(234, 179, 8, 0.1)' : 'rgba(163, 230, 53, 0.08)' }}; border: 1px solid {{ ($ticket->status ?? 'pagato') === 'prenotato' ? '#eab308' : 'rgba(163, 230, 53, 0.3)' }}; padding: 15px; text-align: center; margin-bottom: 25px;">
             <p style="color: {{ ($ticket->status ?? 'pagato') === 'prenotato' ? '#eab308' : '#a3e635' }}; font-size: 14px; font-weight: bold; text-transform: uppercase; margin: 0; letter-spacing: 1px;">
-                {{ ($ticket->status ?? 'pagato') === 'prenotato' ? 'PRENOTATO &bull; DA SALDARE ALL\'INGRESSO (10€)' : 'PAGATO ONLINE &bull; INGRESSO RISERVATO' }}
+                {{ ($ticket->status ?? 'pagato') === 'prenotato' ? 'PRENOTATO • DA SALDARE ALL\'INGRESSO (10€)' : 'PAGATO ONLINE • INGRESSO RISERVATO' }}
             </p>
         </div>
 
@@ -78,7 +78,7 @@
         <!-- Footer -->
         <div style="text-align: center; border-top: 1px solid #27272a; margin-top: 25px; padding-top: 20px;">
             <p style="color: #71717a; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin: 0;">
-                Collettivo NOISE CARTEL &bull; Hard Sound System Culture
+                Collettivo NOISE CARTEL • Hard Sound System Culture
             </p>
         </div>
     </div>
