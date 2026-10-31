@@ -21,6 +21,7 @@ class Ticket extends Model
         'stripe_session_id',
         'ticket_code',
         'is_checked_in',
+        'status',
     ];
 
     protected $casts = [

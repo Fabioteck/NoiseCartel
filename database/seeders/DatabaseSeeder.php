@@ -61,7 +61,33 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 6 Artisti Ufficiali di NOISE CARTEL
+        // 8 Artisti Ufficiali di NOISE CARTEL
+        Artist::updateOrCreate(
+            ['slug' => 'gotek'],
+            [
+                'name' => 'GOTEK',
+                'role' => 'Founder & Captain / Live Performer',
+                'bio' => "Pioniere della scena free tekno europea e fondatore di Tek No Logique (TNL). Live set analogici intransigenti e frequenze devastanti.",
+                'image' => 'img/logo.jpg',
+                'social_links' => [
+                    'soundcloud' => 'https://soundcloud.com'
+                ]
+            ]
+        );
+
+        Artist::updateOrCreate(
+            ['slug' => 'kosmo'],
+            [
+                'name' => 'KOSMO',
+                'role' => 'DJ / Producer',
+                'bio' => "Storico artista underground della scena tekno italiana, pioniere di sonorità mentali e frequenze estreme. Membro chiave di Technologic (TNL) e del cartello.",
+                'image' => 'storage/uploads/1792860806_kosmo.jpg',
+                'social_links' => [
+                    'soundcloud' => 'https://soundcloud.com'
+                ]
+            ]
+        );
+
         Artist::updateOrCreate(
             ['slug' => 'fabiotek'],
             [
@@ -77,15 +103,13 @@ class DatabaseSeeder extends Seeder
         );
 
         Artist::updateOrCreate(
-            ['slug' => 'kosmo'],
+            ['slug' => 'skarcore'],
             [
-                'name' => 'KOSMO',
-                'role' => 'DJ / Producer',
-                'bio' => "Storico artista underground della scena tekno italiana, pioniere di sonorità mentali e frequenze estreme. Membro chiave di Technologic (TNL) e del cartello.",
+                'name' => 'SKARCORE',
+                'role' => 'Underground Bench / Producer',
+                'bio' => "Architect of sound system bench engineering and hard underground frequencies. Intransigent hardcore tekno attitudes.",
                 'image' => 'img/logo.jpg',
-                'social_links' => [
-                    'soundcloud' => 'https://soundcloud.com'
-                ]
+                'social_links' => null
             ]
         );
 
@@ -95,17 +119,6 @@ class DatabaseSeeder extends Seeder
                 'name' => 'CHARLIE',
                 'role' => 'DJ / Producer',
                 'bio' => "Selettore e producer di stampo puramente analogico. Bassi profondi, ritmiche implacabili e attitudine intransigente.",
-                'image' => 'img/logo.jpg',
-                'social_links' => null
-            ]
-        );
-
-        Artist::updateOrCreate(
-            ['slug' => 'wildndrw'],
-            [
-                'name' => 'WILDNDRW',
-                'role' => 'DJ / Producer',
-                'bio' => "Forza motrice dietro i mixer del cartello, esplora le sfumature più oscure e ipnotiche della tekno underground.",
                 'image' => 'img/logo.jpg',
                 'social_links' => null
             ]
@@ -123,11 +136,22 @@ class DatabaseSeeder extends Seeder
         );
 
         Artist::updateOrCreate(
-            ['slug' => 'elam90'],
+            ['slug' => 'elam23'],
             [
-                'name' => 'ELAM90',
-                'role' => 'Live Performer / Producer',
-                'bio' => "Acid lines implacabili e distorsioni calibrate per sound system pesanti. Parte integrante del nucleo creativo di Technologic.",
+                'name' => 'ELAM 23',
+                'role' => '100% Analog Hardware Live',
+                'bio' => "Acid lines implacabili e distorsioni calibrate per sound system pesanti. Parte integrante del nucleo creativo e QWERTY crew guest.",
+                'image' => 'img/logo.jpg',
+                'social_links' => null
+            ]
+        );
+
+        Artist::updateOrCreate(
+            ['slug' => 'wildndrw'],
+            [
+                'name' => 'WILDNDRW',
+                'role' => 'DJ / Producer',
+                'bio' => "Forza motrice dietro i mixer del cartello, esplora le sfumature più oscure e ipnotiche della tekno underground.",
                 'image' => 'img/logo.jpg',
                 'social_links' => null
             ]

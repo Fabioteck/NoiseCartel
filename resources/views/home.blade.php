@@ -120,19 +120,6 @@
 </div>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36 space-y-32 md:space-y-40">
-    <!-- Progetto Preview -->
-    @if(isset($progettoPage))
-        <div id="project" class="bg-zinc-950/90 border border-lime-400/40 rounded-none p-8 md:p-16 space-y-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] relative overflow-hidden backdrop-blur">
-            <div class="absolute top-0 right-0 w-32 h-32 bg-lime-400/5 blur-3xl pointer-events-none"></div>
-            <h2 class="text-xs font-mono text-lime-400 uppercase tracking-widest">// {{ $progettoPage->title }}</h2>
-            <h3 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-white">{{ $progettoPage->title }}</h3>
-            <div class="text-zinc-300 leading-relaxed text-base md:text-lg font-mono uppercase tracking-wide max-h-24 overflow-hidden relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-8 after:bg-gradient-to-t after:from-black after:to-transparent">
-                {!! $progettoPage->content !!}
-            </div>
-            <a href="{{ route('pages.show', 'progetto') }}" class="inline-block text-sm font-bold text-lime-400 hover:text-lime-300 uppercase tracking-wider pt-3 font-mono transition">SCOPRI DI PIÙ &rarr;</a>
-        </div>
-    @endif
-
     <!-- Artists Grid (4) -->
     <div id="artists">
         <div class="flex justify-between items-end mb-12 border-b border-zinc-800 pb-4">
@@ -159,6 +146,19 @@
             @endforeach
         </div>
     </div>
+
+    <!-- Progetto Preview -->
+    @if(isset($progettoPage))
+        <div id="project" class="bg-zinc-950/90 border border-lime-400/40 rounded-none p-8 md:p-16 space-y-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] relative overflow-hidden backdrop-blur">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-lime-400/5 blur-3xl pointer-events-none"></div>
+            <h2 class="text-xs font-mono text-lime-400 uppercase tracking-widest">// {{ $progettoPage->title }}</h2>
+            <h3 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-white">{{ $progettoPage->title }}</h3>
+            <div class="text-zinc-300 leading-relaxed text-base md:text-lg font-mono uppercase tracking-wide max-h-24 overflow-hidden relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-8 after:bg-gradient-to-t after:from-black after:to-transparent">
+                {!! $progettoPage->content !!}
+            </div>
+            <a href="{{ route('pages.show', 'progetto') }}" class="inline-block text-sm font-bold text-lime-400 hover:text-lime-300 uppercase tracking-wider pt-3 font-mono transition">SCOPRI DI PIÙ &rarr;</a>
+        </div>
+    @endif
 
     <!-- News Grid (3) -->
     <div id="news">

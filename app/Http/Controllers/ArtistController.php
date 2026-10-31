@@ -9,7 +9,10 @@ class ArtistController extends Controller
 {
     public function index()
     {
-        $artists = Artist::latest()->paginate(9);
+        $artistSlugs = ['gotek', 'kosmo', 'fabiotek', 'skarcore', 'charlie', 'rinascitek', 'elam23', 'wildndrw'];
+        $artists = Artist::whereIn('slug', $artistSlugs)->get()->sortBy(function($artist) use ($artistSlugs) {
+            return array_search($artist->slug, $artistSlugs);
+        })->values();
         return view('artists.index', compact('artists'));
     }
 

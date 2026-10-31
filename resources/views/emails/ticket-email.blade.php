@@ -17,15 +17,15 @@
         </div>
 
         <!-- Main Confirmation Title -->
-        <div style="background-color: rgba(163, 230, 53, 0.08); border: 1px solid rgba(163, 230, 53, 0.3); padding: 15px; text-align: center; margin-bottom: 25px;">
-            <p style="color: #a3e635; font-size: 14px; font-weight: bold; text-transform: uppercase; margin: 0; letter-spacing: 1px;">
-                PRENOTAZIONE CONFERMATA &bull; INGRESSO RISERVATO
+        <div style="background-color: {{ ($ticket->status ?? 'pagato') === 'prenotato' ? 'rgba(234, 179, 8, 0.1)' : 'rgba(163, 230, 53, 0.08)' }}; border: 1px solid {{ ($ticket->status ?? 'pagato') === 'prenotato' ? '#eab308' : 'rgba(163, 230, 53, 0.3)' }}; padding: 15px; text-align: center; margin-bottom: 25px;">
+            <p style="color: {{ ($ticket->status ?? 'pagato') === 'prenotato' ? '#eab308' : '#a3e635' }}; font-size: 14px; font-weight: bold; text-transform: uppercase; margin: 0; letter-spacing: 1px;">
+                {{ ($ticket->status ?? 'pagato') === 'prenotato' ? 'PRENOTATO &bull; DA SALDARE ALL\'INGRESSO (10€)' : 'PAGATO ONLINE &bull; INGRESSO RISERVATO' }}
             </p>
         </div>
 
         <!-- Greeting & Summary -->
         <p style="font-size: 13px; color: #d4d4d8; text-transform: uppercase; margin-bottom: 15px;">
-            Ciao <strong>{{ $ticket->name }}</strong>, il tuo pagamento è stato registrato con successo.
+            Ciao <strong>{{ $ticket->name }}</strong>, {{ ($ticket->status ?? 'pagato') === 'prenotato' ? 'la tua prenotazione è stata registrata con successo.' : 'il tuo pagamento è stato registrato con successo.' }}
         </p>
 
         <div style="background-color: #09090b; border: 1px solid #27272a; padding: 20px; margin-bottom: 25px; font-size: 12px;">

@@ -24,6 +24,12 @@
             <div class="subtitle">Hard Sound System Culture • Ticket Pass</div>
         </div>
 
+        <div style="text-align: center; background-color: {{ ($ticket->status ?? 'pagato') === 'prenotato' ? 'rgba(234, 179, 8, 0.15)' : 'rgba(163, 230, 53, 0.15)' }}; border: 1px solid {{ ($ticket->status ?? 'pagato') === 'prenotato' ? '#eab308' : '#a3e635' }}; padding: 10px; margin-bottom: 20px;">
+            <span style="font-size: 11px; font-weight: bold; color: {{ ($ticket->status ?? 'pagato') === 'prenotato' ? '#eab308' : '#a3e635' }}; text-transform: uppercase; letter-spacing: 1px;">
+                {{ ($ticket->status ?? 'pagato') === 'prenotato' ? 'PRENOTATO - DA SALDARE ALL\'INGRESSO (10€)' : 'PAGATO ONLINE • INGRESSO RISERVATO' }}
+            </span>
+        </div>
+
         <table class="info-grid">
             <tr>
                 <td class="label">Titolare:</td>

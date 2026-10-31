@@ -18,16 +18,25 @@
                     <p class="text-zinc-400">TRANSAZIONE ID: <span class="text-zinc-500 text-[10px]">{{ $stripe_session_id }}</span></p>
                     
                     @php
+                        $isOffline = str_starts_with($stripe_session_id, 'offline_') || str_contains($stripe_session_id, 'fallback') || str_contains($stripe_session_id, 'err');
                         $isPaypal = str_starts_with($stripe_session_id, 'pp_');
                         $externalUrl = $isPaypal 
                             ? 'https://www.paypal.com/activity/payment/' . str_replace('pp_', '', $stripe_session_id) 
                             : 'https://dashboard.stripe.com/payments/' . $stripe_session_id;
                     @endphp
-                    <div class="pt-2">
-                        <a href="{{ $externalUrl }}" target="_blank" class="inline-flex items-center gap-2 px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-lime-400 border border-lime-400/50 text-[10px] font-bold uppercase tracking-wider transition">
-                            <span>VERIFICA SU CONSOLE {{ $isPaypal ? 'PAYPAL' : 'STRIPE' }} &rarr;</span>
-                        </a>
-                    </div>
+                    @unless($isOffline)
+                        <div class="pt-2">
+                            <a href="{{ $externalUrl }}" target="_blank" class="inline-flex items-center gap-2 px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-lime-400 border border-lime-400/50 text-[10px] font-bold uppercase tracking-wider transition">
+                                <span>VERIFICA SU CONSOLE {{ $isPaypal ? 'PAYPAL' : 'STRIPE' }} &rarr;</span>
+                            </a>
+                        </div>
+                    @else
+                        <div class="pt-2">
+                            <span class="inline-block px-3 py-1.5 bg-yellow-950 text-yellow-400 border border-yellow-600/50 text-[10px] font-bold uppercase tracking-wider">
+                                TRANSAZIONE OFFLINE / FALLBACK LOCALE
+                            </span>
+                        </div>
+                    @endunless
                 </div>
             </div>
 

@@ -31,8 +31,10 @@
         @endforeach
     </div>
 
-    <div class="pt-8 font-mono">
-        {{ $artists->links() }}
-    </div>
+    @if(method_exists($artists, 'links'))
+        <div class="pt-8 font-mono">
+            {{ $artists->links() }}
+        </div>
+    @endif
 </div>
 @endsection

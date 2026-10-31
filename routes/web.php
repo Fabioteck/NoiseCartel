@@ -41,6 +41,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::get('/stats', [AdminStatsController::class, 'index'])->name('stats.index');
     Route::get('/check-in/{ticket_code}', [PrevenditaController::class, 'checkIn'])->name('checkin');
     Route::get('/tickets', [AdminTicketController::class, 'index'])->name('tickets.index');
+    Route::get('/tickets-export', [AdminTicketController::class, 'export'])->name('tickets.export');
     Route::get('/tickets/{stripe_session_id}', [AdminTicketController::class, 'show'])->name('tickets.show');
     Route::delete('/tickets/{stripe_session_id}', [AdminTicketController::class, 'destroy'])->name('tickets.destroy');
     Route::post('/media/upload', [MediaUploadController::class, 'upload'])->name('media.upload');
