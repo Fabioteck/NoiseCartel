@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'cashier' => [
+        'name' => env('CASHIER_NAME', 'Mattia Doge'),
+        'phone' => env('CASHIER_PHONE', '3791709578'),
+        'email' => env('CASHIER_EMAIL', 'ghidinimattia548@gmail.com'),
+        'instagram' => env('CASHIER_INSTAGRAM', '@DOGE.J96'),
+    ],
+
 ];

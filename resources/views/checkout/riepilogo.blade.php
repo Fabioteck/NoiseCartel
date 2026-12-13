@@ -71,9 +71,9 @@
                 <textarea name="note" rows="3" placeholder="Eventuali annotazioni..." class="w-full bg-black border border-zinc-800 text-white text-xs p-3 focus:border-lime-400 focus:ring-lime-400 font-mono uppercase"></textarea>
             </div>
 
-            <div class="p-4 bg-zinc-900 border border-lime-400/30 text-xs text-zinc-300">
+            <div class="p-4 bg-zinc-900 border border-lime-400/30 text-xs text-zinc-300 space-y-2">
                 <span class="text-lime-400 font-bold uppercase block mb-1">// MODALITÀ DI PAGAMENTO</span>
-                Il pagamento avverrà direttamente alla cassa dell'Area 51 all'ingresso dell'evento. La prenotazione garantisce il pass nominale e il blocco del posto nel limite di capienza (200 max).
+                <p>Il pagamento avverrà tramite coordinamento con lo staff. Per confermare, contatta il nostro responsabile <strong>{{ $event->manager_name ?? 'Mattia Doge' }}</strong> al numero <a href="tel:{{ $event->manager_phone ?? '3791709578' }}" class="text-lime-400 underline font-bold">{{ $event->manager_phone ?? '3791709578' }}</a> o tramite email a <a href="mailto:{{ $event->manager_email ?? 'ghidinimattia548@gmail.com' }}" class="text-lime-400 underline font-bold">{{ $event->manager_email ?? 'ghidinimattia548@gmail.com' }}</a> (Revolut/IG: <span class="text-yellow-400 font-bold">{{ $event->manager_instagram ?? '@DOGE.J96' }}</span>).</p>
             </div>
 
             <div class="pt-4">

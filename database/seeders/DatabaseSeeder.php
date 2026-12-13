@@ -42,6 +42,12 @@ class DatabaseSeeder extends Seeder
             'price_cents' => 1500, // €15.00
             'tickets_limit' => 300,
             'is_active' => true,
+            'manager_name' => 'Mattia Doge',
+            'manager_email' => 'ghidinimattia548@gmail.com',
+            'manager_phone' => '3791709578',
+            'manager_whatsapp' => '3791709578',
+            'manager_instagram' => '@DOGE.J96',
+            'manager_qr_path' => 'img/logo.png',
         ]);
 
         // Pagine Statiche

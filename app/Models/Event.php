@@ -22,6 +22,12 @@ class Event extends Model
         'prenotazioni_attive',
         'accetta_stripe',
         'accetta_paypal',
+        'manager_name',
+        'manager_email',
+        'manager_phone',
+        'manager_whatsapp',
+        'manager_instagram',
+        'manager_qr_path',
     ];
 
     protected $casts = [

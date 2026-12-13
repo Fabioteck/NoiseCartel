@@ -7,6 +7,7 @@ use App\Http\Controllers\StaticPageController;
 use App\Http\Controllers\TelemetryController;
 use App\Http\Controllers\PrevenditaController;
 use App\Http\Controllers\Admin\AdminArtistController;
+use App\Http\Controllers\Admin\AdminArtistCategoryController;
 use App\Http\Controllers\Admin\AdminNewsController;
 use App\Http\Controllers\Admin\AdminPageController;
 use App\Http\Controllers\Admin\AdminStatsController;
@@ -22,7 +23,7 @@ Route::get('/artisti/{artist}', [ArtistController::class, 'show'])->name('artist
 Route::get('/news', [NewsController::class, 'index'])->name('news.index');
 Route::get('/news/{news}', [NewsController::class, 'show'])->name('news.show');
 Route::get('/pagine/{page}', [StaticPageController::class, 'show'])->name('pages.show');
-Route::post('/telemetry/ping', [TelemetryController::class, 'ping'])->name('telemetry.ping');
+Route::post('/telemetry/ping', [TelemetryController::class, 'ping'])->middleware('throttle:30,1')->name('telemetry.ping');
 
 // Prevendita Biglietti Routes (New Architecture)
 Route::post('/checkout', [PrevenditaController::class, 'process'])->name('checkout.process');
@@ -33,7 +34,7 @@ Route::get('/checkout/paypal/success', [PrevenditaController::class, 'paypalSucc
 Route::post('/webhook/stripe', [PrevenditaController::class, 'webhook'])->name('checkout.webhook');
 
 // Admin Routes (Breeze Auth & Verified)
-Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('dashboard');
@@ -43,16 +44,19 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::get('/tickets', [AdminTicketController::class, 'index'])->name('tickets.index');
     Route::get('/tickets-export', [AdminTicketController::class, 'export'])->name('tickets.export');
     Route::get('/tickets/{stripe_session_id}', [AdminTicketController::class, 'show'])->name('tickets.show');
+    Route::post('/tickets/{ticket}/sblocca', [AdminTicketController::class, 'sblocca'])->name('tickets.sblocca');
+    Route::post('/tickets/{stripe_session_id}/unlock', [AdminTicketController::class, 'unlock'])->name('tickets.unlock');
     Route::delete('/tickets/{stripe_session_id}', [AdminTicketController::class, 'destroy'])->name('tickets.destroy');
     Route::post('/media/upload', [MediaUploadController::class, 'upload'])->name('media.upload');
     Route::resource('events', AdminEventController::class);
     Route::resource('artists', AdminArtistController::class);
+    Route::resource('artist-categories', AdminArtistCategoryController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('news', AdminNewsController::class);
     
     // RIMOSSO IL VINCOLO ->only(): ORA TUTTI I METODI SONO SBLOCCATI
     Route::resource('pages', AdminPageController::class);
 });
 
-Route::redirect('/dashboard', '/admin/dashboard')->middleware(['auth', 'verified'])->name('dashboard');
+Route::redirect('/dashboard', '/admin/dashboard')->middleware(['auth', 'verified', 'admin'])->name('dashboard');
 
 require __DIR__.'/auth.php';

@@ -12,9 +12,11 @@ class AdminTicketController extends Controller
     public function index()
     {
         $tickets = Ticket::with('event')->orderBy('created_at', 'desc')->paginate(10);
-        $totalPrenotati = Ticket::count();
-        $postiRimanenti = max(0, 200 - $totalPrenotati);
-        return view('admin.tickets.index', compact('tickets', 'totalPrenotati', 'postiRimanenti'));
+        $totalRichieste = Ticket::count();
+        $totaleVenduti = Ticket::where('status', 'pagato')->count();
+        $totaleInAttesa = Ticket::where('status', 'in_attesa')->count();
+        $postiRimanenti = max(0, 200 - $totalRichieste);
+        return view('admin.tickets.index', compact('tickets', 'totalRichieste', 'totaleVenduti', 'totaleInAttesa', 'postiRimanenti'));
     }
 
     public function export()
@@ -76,5 +78,22 @@ class AdminTicketController extends Controller
     {
         Ticket::where('stripe_session_id', $stripe_session_id)->delete();
         return redirect()->route('admin.tickets.index')->with('success', 'Transazione e pass associati annullati ed eliminati con successo.');
+    }
+
+    public function sblocca(\App\Models\Ticket $ticket)
+    {
+        try {
+            $ticket->status = 'pagato';
+            $ticket->ticket_code = 'NC-PASS-' . strtoupper(\Illuminate\Support\Str::random(6));
+            $ticket->save();
+
+            \Illuminate\Support\Facades\Mail::to($ticket->email)->send(new \App\Mail\PassBigliettoMail($ticket));
+            Log::info('Pass sbloccato e inviato con successo a: ' . $ticket->email . ' con codice ' . $ticket->ticket_code);
+
+            return redirect()->route('admin.tickets.index')->with('success', 'Pass sbloccato e inviato con successo!');
+        } catch (\Exception $e) {
+            Log::error('Errore durante lo sblocco del ticket: ' . $e->getMessage());
+            return redirect()->route('admin.tickets.index')->with('error', 'Errore durante l\'invio del pass: ' . $e->getMessage());
+        }
     }
 }

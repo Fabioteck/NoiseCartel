@@ -22,7 +22,7 @@
 
         <div class="relative z-10 flex flex-col min-h-screen justify-between">
             @auth
-            <header class="border-b border-zinc-800 bg-zinc-950/90 backdrop-blur sticky top-0 z-50">
+            <header class="border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-md sticky top-0 z-50">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-3">
                         <img src="{{ asset('img/logo.png') }}" class="h-8 md:h-10 w-auto" alt="Noise Cartel Logo">
@@ -42,7 +42,7 @@
                     </nav>
 
                     <!-- Mobile Hamburger -->
-                    <button id="admin-menu-button" class="block md:hidden text-zinc-400 hover:text-white focus:outline-none p-2">
+                    <button id="admin-menu-button" aria-label="Toggle Admin Navigation Menu" class="block md:hidden text-zinc-400 hover:text-lime-400 focus:outline-none p-2 transition">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -50,15 +50,15 @@
                 </div>
 
                 <!-- Mobile Nav Dropdown -->
-                <div id="admin-mobile-menu" class="hidden md:hidden bg-zinc-950/95 border-b border-zinc-800 px-4 pt-2 pb-4 space-y-2 text-xs uppercase font-mono">
-                    <a href="{{ route('admin.dashboard') }}" class="block py-2 text-zinc-200 hover:text-lime-400">Dashboard</a>
-                    <a href="{{ route('admin.artists.index') }}" class="block py-2 text-zinc-200 hover:text-lime-400">Artisti</a>
-                    <a href="{{ route('admin.news.index') }}" class="block py-2 text-zinc-200 hover:text-lime-400">News</a>
-                    <a href="{{ route('admin.pages.index') }}" class="block py-2 text-zinc-200 hover:text-lime-400">Pagine</a>
-                    <a href="{{ route('home') }}" class="block py-2 text-zinc-400 hover:text-white">Sito Pubblico</a>
+                <div id="admin-mobile-menu" class="hidden md:hidden bg-zinc-950/98 border-b border-zinc-800 px-4 pt-3 pb-5 space-y-2 text-xs uppercase font-mono shadow-2xl">
+                    <a href="{{ route('admin.dashboard') }}" class="block py-2 text-zinc-200 hover:text-lime-400 transition">Dashboard</a>
+                    <a href="{{ route('admin.artists.index') }}" class="block py-2 text-zinc-200 hover:text-lime-400 transition">Artisti</a>
+                    <a href="{{ route('admin.news.index') }}" class="block py-2 text-zinc-200 hover:text-lime-400 transition">News</a>
+                    <a href="{{ route('admin.pages.index') }}" class="block py-2 text-zinc-200 hover:text-lime-400 transition">Pagine</a>
+                    <a href="{{ route('home') }}" class="block py-2 text-zinc-400 hover:text-white transition">Sito Pubblico</a>
                     <form method="POST" action="{{ route('logout') }}" class="block pt-2 border-t border-zinc-800">
                         @csrf
-                        <button type="submit" class="text-lime-400 font-bold w-full text-left">Logout</button>
+                        <button type="submit" class="text-lime-400 font-bold w-full text-left transition">Logout</button>
                     </form>
                 </div>
             </header>

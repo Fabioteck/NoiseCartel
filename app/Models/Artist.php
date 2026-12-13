@@ -10,20 +10,26 @@ class Artist extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
-        'slug',
-        'role',
-        'bio',
-        'image',
-        'social_links',
+        "name",
+        "slug",
+        "role",
+        "artist_category_id",
+        "bio",
+        "image",
+        "social_links",
     ];
 
     protected $casts = [
-        'social_links' => 'array',
+        "social_links" => "array",
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(ArtistCategory::class, "artist_category_id");
+    }
 
     public function getRouteKeyName(): string
     {
-        return 'slug';
+        return "slug";
     }
 }

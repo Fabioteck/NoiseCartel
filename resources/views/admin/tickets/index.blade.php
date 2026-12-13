@@ -10,14 +10,18 @@
         </div>
 
         <!-- Compact Capacity Counter Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="bg-zinc-950 border border-zinc-800 p-4 space-y-1 shadow-[0_0_15px_rgba(0,0,0,0.6)] backdrop-blur">
-                <span class="text-[10px] text-zinc-400 uppercase tracking-widest">// BIGLIETTI PRENOTATI</span>
-                <div class="text-2xl font-black text-white tracking-wider">{{ $totalPrenotati }} <span class="text-xs text-zinc-500">/ 200</span></div>
+                <span class="text-[10px] text-zinc-400 uppercase tracking-widest">// RICHIESTE TOTALI</span>
+                <div class="text-2xl font-black text-white tracking-wider">{{ $totalRichieste }} <span class="text-xs text-zinc-500">/ 200</span></div>
             </div>
             <div class="bg-zinc-950 border border-zinc-800 p-4 space-y-1 shadow-[0_0_15px_rgba(0,0,0,0.6)] backdrop-blur">
-                <span class="text-[10px] text-zinc-400 uppercase tracking-widest">// POSTI RIMANENTI</span>
-                <div class="text-2xl font-black {{ $postiRimanenti > 0 ? 'text-lime-400' : 'text-red-500' }} tracking-wider">{{ $postiRimanenti }}</div>
+                <span class="text-[10px] text-lime-400 uppercase tracking-widest">// EFFETTIVAMENTE VENDUTI</span>
+                <div class="text-2xl font-black text-lime-400 tracking-wider">{{ $totaleVenduti }}</div>
+            </div>
+            <div class="bg-zinc-950 border border-zinc-800 p-4 space-y-1 shadow-[0_0_15px_rgba(0,0,0,0.6)] backdrop-blur">
+                <span class="text-[10px] text-orange-400 uppercase tracking-widest">// PRENOTATI IN ATTESA</span>
+                <div class="text-2xl font-black text-orange-400 tracking-wider">{{ $totaleInAttesa }}</div>
             </div>
         </div>
 
@@ -45,14 +49,27 @@
                                 <span class="text-[9px] text-zinc-500 uppercase tracking-widest">{{ strtoupper($ticket->tipo_tariffa ?? 'INTERO') }} &bull; CASSA</span>
                             </td>
                             <td class="py-1.5 px-3 text-center whitespace-nowrap">
-                                @if($ticket->is_checked_in)
+                                @if(($ticket->status ?? 'pagato') === 'in_attesa')
+                                    <span class="px-2 py-0.5 bg-orange-500 text-black font-bold text-[9px] uppercase tracking-wider rounded animate-pulse">IN ATTESA</span>
+                                @elseif($ticket->is_checked_in)
                                     <span class="px-2 py-0.5 bg-lime-500 text-black font-bold text-[9px] uppercase tracking-wider shadow-[0_0_8px_rgba(163,230,53,0.4)]">ENTRATO</span>
                                 @else
-                                    <span class="px-2 py-0.5 bg-orange-500 text-black font-bold text-[9px] uppercase tracking-wider rounded">CONTROLLA</span>
+                                    <span class="px-2 py-0.5 bg-zinc-900 border border-lime-400 text-lime-400 font-bold text-[9px] uppercase tracking-wider">PAGATO</span>
                                 @endif
                             </td>
                             <td class="py-1.5 px-3 text-zinc-400 text-[10px] whitespace-nowrap">{{ $ticket->created_at->format('d/m/Y H:i') }}</td>
-                            <td class="py-1.5 px-3 text-right whitespace-nowrap">
+                            <td class="py-1.5 px-3 text-right whitespace-nowrap space-x-1">
+                                @if(($ticket->status ?? 'pagato') === 'in_attesa')
+                                    <form action="{{ route('admin.tickets.sblocca', $ticket) }}" method="POST" class="inline">
+                                        @csrf
+                                        <button type="submit" class="px-2.5 py-1 bg-lime-500 hover:bg-lime-400 text-black font-extrabold text-[10px] uppercase tracking-wider transition shadow-[0_0_12px_rgba(163,230,53,0.6)] cursor-pointer">
+                                            SBLOCCA PASS
+                                        </button>
+                                    </form>
+                                @endif
+                                <a href="{{ route('admin.tickets.show', $ticket->stripe_session_id ?? 'offline') }}" class="px-2 py-1 bg-zinc-900 hover:bg-lime-500 text-lime-400 hover:text-black border border-lime-400/50 text-[10px] font-bold uppercase tracking-wider transition">
+                                    DETTAGLI
+                                </a>
                                 <a href="{{ route('admin.checkin', $ticket->ticket_code) }}" class="px-2 py-1 bg-zinc-900 hover:bg-lime-500 text-lime-400 hover:text-black border border-lime-400/50 text-[10px] font-bold uppercase tracking-wider transition">
                                     SCAN
                                 </a>

@@ -20,7 +20,7 @@
     <canvas id="particles" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
 
     <div class="relative z-10 flex flex-col min-h-screen justify-between">
-        <header class="border-b border-zinc-900 bg-black/80 backdrop-blur sticky top-0 z-50">
+        <header class="border-b border-zinc-900 bg-black/90 backdrop-blur-md sticky top-0 z-50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
                 <a href="{{ route('home') }}" class="flex items-center space-x-3">
                     <img src="{{ asset('img/logo.png') }}" class="h-8 md:h-10 w-auto" alt="Noise Cartel Logo">
@@ -42,7 +42,7 @@
                 </nav>
 
                 <!-- Mobile Hamburger Button -->
-                <button id="mobile-menu-button" class="block md:hidden text-zinc-400 hover:text-white focus:outline-none p-2">
+                <button id="mobile-menu-button" aria-label="Toggle Navigation Menu" class="block md:hidden text-zinc-400 hover:text-lime-400 focus:outline-none p-2 transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
@@ -50,16 +50,16 @@
             </div>
 
             <!-- Mobile Menu Dropdown -->
-            <div id="mobile-menu" class="hidden md:hidden bg-zinc-950/95 border-b border-zinc-900 px-4 pt-2 pb-6 space-y-3 font-mono text-sm">
-                <a href="{{ route('home') }}" class="block py-2 text-zinc-300 hover:text-lime-400">HOME</a>
-                <a href="{{ route('artists.index') }}" class="block py-2 text-zinc-300 hover:text-lime-400">ARTISTS</a>
-                <a href="{{ route('news.index') }}" class="block py-2 text-zinc-300 hover:text-lime-400">NEWS</a>
-                <a href="{{ route('pages.show', 'progetto') }}" class="block py-2 text-zinc-300 hover:text-lime-400">PROJECT</a>
-                <a href="{{ route('pages.show', 'contatti') }}" class="block py-2 text-zinc-300 hover:text-lime-400">CONTACTS</a>
+            <div id="mobile-menu" class="hidden md:hidden bg-zinc-950/98 border-b border-zinc-900 px-4 pt-3 pb-6 space-y-3 font-mono text-sm shadow-2xl">
+                <a href="{{ route('home') }}" class="block py-2 text-zinc-300 hover:text-lime-400 transition">HOME</a>
+                <a href="{{ route('artists.index') }}" class="block py-2 text-zinc-300 hover:text-lime-400 transition">ARTISTS</a>
+                <a href="{{ route('news.index') }}" class="block py-2 text-zinc-300 hover:text-lime-400 transition">NEWS</a>
+                <a href="{{ route('pages.show', 'progetto') }}" class="block py-2 text-zinc-300 hover:text-lime-400 transition">PROJECT</a>
+                <a href="{{ route('pages.show', 'contatti') }}" class="block py-2 text-zinc-300 hover:text-lime-400 transition">CONTACTS</a>
                 @auth
-                    <a href="{{ route('admin.dashboard') }}" class="block py-2 text-lime-400 font-bold">ADMIN PANEL</a>
+                    <a href="{{ route('admin.dashboard') }}" class="block py-2 text-lime-400 font-bold transition">ADMIN PANEL</a>
                 @else
-                    <a href="{{ route('login') }}" class="block py-2 text-zinc-400 hover:text-white">LOGIN</a>
+                    <a href="{{ route('login') }}" class="block py-2 text-zinc-400 hover:text-white transition">LOGIN</a>
                 @endauth
             </div>
         </header>
@@ -91,130 +91,75 @@
         </script>
     @endif
 
-    <!-- Global Canvas & UFO Animation Script -->
+    <!-- Global 3D Plexus Background Canvas Script -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const canvas = document.getElementById('particles');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
 
+            let width, height;
             function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
             }
             resize();
             window.addEventListener('resize', resize);
 
-            const particlesArray = [];
-            const numberOfParticles = 60;
+            const particles = [];
+            const particleCount = Math.min(window.innerWidth < 768 ? 45 : 75, 100);
+            const maxDistance = 140;
 
-            class Particle {
+            class PlexusParticle {
                 constructor() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    this.size = Math.random() * 3 + 1;
-                    this.speedX = (Math.random() - 0.5) * 1.2;
-                    this.speedY = (Math.random() - 0.5) * 1.2;
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.9;
+                    this.vy = (Math.random() - 0.5) * 0.9;
+                    this.radius = Math.random() * 2 + 1;
                 }
                 update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
+                    this.x += this.vx;
+                    this.y += this.vy;
 
-                    if (this.x < 0 || this.x > canvas.width) this.speedX = -this.speedX;
-                    if (this.y < 0 || this.y > canvas.height) this.speedY = -this.speedY;
+                    if (this.x < 0 || this.x > width) this.vx = -this.vx;
+                    if (this.y < 0 || this.y > height) this.vy = -this.vy;
                 }
                 draw() {
-                    ctx.fillStyle = 'rgba(163, 230, 53, 0.4)';
+                    ctx.fillStyle = 'rgba(163, 230, 53, 0.7)';
                     ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
                     ctx.fill();
                 }
             }
 
-            class Ufo {
-                constructor() {
-                    this.reset();
-                }
-                reset() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    const angle = Math.random() * Math.PI * 2;
-                    const speed = 2 + Math.random() * 1.5;
-                    this.speedX = Math.cos(angle) * speed;
-                    this.speedY = Math.sin(angle) * speed;
-                    this.radius = 25;
-                }
-                update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-
-                    if (this.x < 35 || this.x > canvas.width - 35) this.speedX = -this.speedX;
-                    if (this.y < 35 || this.y > canvas.height - 35) this.speedY = -this.speedY;
-                }
-                draw(frameCount) {
-                    ctx.save();
-                    ctx.translate(this.x, this.y);
-
-                    // Saucer Body (Ellipse)
-                    ctx.fillStyle = 'rgba(163, 230, 53, 0.85)';
-                    ctx.beginPath();
-                    ctx.ellipse(0, 4, 30, 9, 0, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Saucer Rim
-                    ctx.strokeStyle = 'rgba(163, 230, 53, 1)';
-                    ctx.lineWidth = 1.5;
-                    ctx.stroke();
-
-                    // Dome (Semicircle)
-                    ctx.fillStyle = 'rgba(163, 230, 53, 0.45)';
-                    ctx.beginPath();
-                    ctx.arc(0, -2, 12, Math.PI, 0, false);
-                    ctx.closePath();
-                    ctx.fill();
-                    ctx.strokeStyle = 'rgba(163, 230, 53, 0.9)';
-                    ctx.stroke();
-
-                    // Pulsing lights underneath
-                    const pulse = Math.abs(Math.sin(frameCount * 0.15)) * 0.5 + 0.5;
-                    ctx.fillStyle = `rgba(163, 230, 53, ${pulse})`;
-                    for (let i = -16; i <= 16; i += 16) {
-                        ctx.beginPath();
-                        ctx.arc(i, 8, 2.5, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-
-                    ctx.restore();
-                }
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new PlexusParticle());
             }
-
-            for (let i = 0; i < numberOfParticles; i++) {
-                particlesArray.push(new Particle());
-            }
-
-            const ufo = new Ufo();
-            let frameCount = 0;
 
             function animate() {
-                frameCount++;
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.clearRect(0, 0, width, height);
 
-                for (let i = 0; i < particlesArray.length; i++) {
-                    particlesArray[i].update();
-                    particlesArray[i].draw();
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
 
-                    const dx = particlesArray[i].x - ufo.x;
-                    const dy = particlesArray[i].y - ufo.y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-                    if (distance < ufo.radius + particlesArray[i].size) {
-                        particlesArray[i].x = Math.random() * canvas.width;
-                        particlesArray[i].y = Math.random() * canvas.height;
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < maxDistance) {
+                            const opacity = (1 - (dist / maxDistance)) * 0.35;
+                            ctx.strokeStyle = `rgba(163, 230, 53, ${opacity})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
                     }
                 }
-
-                ufo.update();
-                ufo.draw(frameCount);
-
                 requestAnimationFrame(animate);
             }
             animate();

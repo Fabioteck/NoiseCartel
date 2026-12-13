@@ -21,6 +21,7 @@ class TrackVisits
                 'seconds_spent' => 0,
             ]);
 
+            $request->session()->put('active_visit_id', $visit->id);
             View::share('activeVisitId', $visit->id);
         }
 

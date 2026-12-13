@@ -24,9 +24,17 @@
                 <input type="text" name="name" id="name" value="{{ old('name', $artist->name) }}" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
             </div>
 
-            <div>
-                <label for="role" class="block font-mono text-xs text-gray-300 uppercase tracking-wider mb-1">Ruolo</label>
-                <input type="text" name="role" id="role" value="{{ old('role', $artist->role) }}" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
+                        <div>
+                <div class="flex items-center justify-between mb-1">
+                    <label for="artist_category_id" class="block font-mono text-xs text-gray-300 uppercase tracking-wider">Categoria</label>
+                    <a href="{{ route('admin.artist-categories.index') }}" class="font-mono text-[11px] text-lime-400 hover:underline">+ Gestisci Categorie</a>
+                </div>
+                <select name="artist_category_id" id="artist_category_id" required class="w-full bg-black border border-zinc-800 rounded text-white font-mono text-sm px-3 py-2 focus:border-lime-500 focus:ring-0">
+                    <option value="">-- SELEZIONA CATEGORIA --</option>
+                    @foreach($categories as $category)
+                        <option value="{{ $category->id }}" {{ old('artist_category_id', $artist->artist_category_id) == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
+                    @endforeach
+                </select>
             </div>
 
             <div>

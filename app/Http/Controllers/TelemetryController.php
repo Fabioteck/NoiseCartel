@@ -9,13 +9,12 @@ class TelemetryController extends Controller
 {
     public function ping(Request $request)
     {
-        $visitId = $request->input('visit_id');
+        $visitId = $request->session()->get('active_visit_id');
 
-        if ($visitId && $visit = Visit::find($visitId)) {
-            $visit->increment('seconds_spent', 10);
-            return response()->json(['success' => true]);
+        if ($visitId) {
+            Visit::where('id', $visitId)->increment('seconds_spent', 10);
         }
 
-        return response()->json(['success' => false], 404);
+        return response()->noContent();
     }
 }

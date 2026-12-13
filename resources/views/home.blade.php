@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('content')
-<div class="relative bg-transparent min-h-[90vh] py-28 md:py-40 px-4 flex flex-col items-center justify-center text-center overflow-hidden border-b border-zinc-900">
+<div class="relative bg-transparent min-h-[60vh] py-14 md:py-20 px-4 flex flex-col items-center justify-center text-center overflow-hidden border-b border-zinc-900">
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(163,230,53,0.08)_0,transparent_70%)] pointer-events-none"></div>
     <div class="relative max-w-5xl mx-auto space-y-8 z-10">
         <!-- Subtitle -->
@@ -9,60 +9,41 @@
             SOUND SYSTEM CULTURE &bull; TEKNO UNDERGROUND
         </p>
 
-        <!-- Main Title -->
-        <h1 class="text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter text-lime-400 drop-shadow-[0_0_35px_rgba(163,230,53,0.5)]">
-            NOISE CARTEL
-        </h1>
+        <!-- Main Title / Logo -->
+        <img src="{{ asset('img/logo.png') }}" alt="Noise Cartel" class="mx-auto w-[75vw] sm:w-[60vw] md:w-full max-w-xl h-auto drop-shadow-[0_0_25px_rgba(163,230,53,0.45)]">
 
-        <!-- Event Badge (Positioned below title & subtitle) -->
-        @php $activeEvent = $currentEvent ?? \App\Models\Event::where('is_active', true)->first(); @endphp
+
+        @php $activeEvent = $currentEvent ?? \App\Models\Event::where("is_active", true)->first(); @endphp
+
         @if(isset($activeEvent) && $activeEvent)
+            <!-- Event Badge -->
             <div class="inline-flex items-center gap-3 px-5 py-2 rounded-none bg-zinc-950/80 backdrop-blur border border-lime-400/50 text-lime-400 font-mono text-xs md:text-sm tracking-widest uppercase shadow-[0_0_15px_rgba(163,230,53,0.3)]">
                 <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
-                {{ Str::upper(\Carbon\Carbon::parse($activeEvent->date)->translatedFormat('l d F')) }} &bull; {{ Str::upper($activeEvent->location) }} ({{ Str::upper($activeEvent->city) }})
+                {{ Str::upper(\Carbon\Carbon::parse($activeEvent->date)->translatedFormat("l d F")) }} &bull; {{ Str::upper($activeEvent->location) }} ({{ Str::upper($activeEvent->city) }})
             </div>
-        @else
-            <div class="inline-flex items-center gap-3 px-5 py-2 rounded-none bg-zinc-950/80 backdrop-blur border border-lime-400/50 text-lime-400 font-mono text-xs md:text-sm tracking-widest uppercase shadow-[0_0_15px_rgba(163,230,53,0.3)]">
-                <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
-                SABATO 21 NOVEMBRE &bull; AREA 51 VIMERCATE
-            </div>
-        @endif
 
-        <!-- Prevendita Checkout Form -->
-        <div class="pt-4 max-w-xl mx-auto">
-            @if($activeEvent)
+            <!-- Event Card & Conditional Prevendita Form -->
+            <div class="pt-4 max-w-xl mx-auto">
                 @php
                     $soldTicketsCount = $activeEvent->tickets()->count();
+                    $flyerUrl = $activeEvent->flyer_path;
+                    $flyerSrc = $flyerUrl
+                        ? (str_starts_with($flyerUrl, "http") ? $flyerUrl : (str_starts_with($flyerUrl, "storage/") || str_starts_with($flyerUrl, "img/") ? asset($flyerUrl) : asset("storage/" . $flyerUrl)))
+                        : null;
                 @endphp
 
                 @if(!$activeEvent->prenotazioni_attive)
-                    <div class="bg-zinc-950/90 border border-red-500/80 p-6 space-y-4 shadow-[0_0_30px_rgba(239,68,68,0.3)] backdrop-blur text-left">
-                        @if($activeEvent->flyer_path)
-                            @php
-                                $flyerUrl = $activeEvent->flyer_path;
-                                $flyerSrc = str_starts_with($flyerUrl, 'http') ? $flyerUrl : (str_starts_with($flyerUrl, 'storage/') || str_starts_with($flyerUrl, 'img/') ? asset($flyerUrl) : asset('storage/' . $flyerUrl));
-                            @endphp
-                            <img src="{{ $flyerSrc }}" class="w-full h-auto mb-4 border border-lime-400 shadow-[0_0_15px_rgba(163,230,53,0.4)]" alt="Official Event Flyer">
-                        @else
-                            <div class="w-full h-48 mb-4 border border-dashed border-lime-400/40 flex items-center justify-center bg-zinc-900/50">
-                                <span class="text-lime-400 font-mono tracking-widest text-xs uppercase">[ NOISE CARTEL FLYER PENDING ]</span>
-                            </div>
-                        @endif
-
-                        <div class="bg-red-950/50 border border-red-500/50 p-4 space-y-2 text-center">
-                            <div class="text-lg font-black font-mono text-red-500 tracking-widest uppercase">
-                                // PRENOTAZIONI ONLINE CHIUSE
-                            </div>
-                            <p class="text-xs font-mono text-zinc-300 uppercase tracking-wider">
-                                Le prevendite per "{{ $activeEvent->title }}" sono attualmente disabilitate.
-                            </p>
-                        </div>
-
-                        @if($activeEvent->flyer_path)
+                    <div class="bg-zinc-950/90 border border-lime-400/40 p-6 space-y-4 shadow-[0_0_25px_rgba(0,0,0,0.8)] backdrop-blur text-left">
+                        @if($flyerSrc)
+                            <img src="{{ $flyerSrc }}" class="w-full h-auto border border-lime-400 shadow-[0_0_15px_rgba(163,230,53,0.4)]" alt="Official Event Flyer">
                             <div class="pt-2">
                                 <a href="{{ $flyerSrc }}" download class="block w-full py-4 bg-lime-500 hover:bg-lime-400 text-black border border-lime-300 rounded-none font-mono text-xs uppercase tracking-widest transition ease-in-out duration-150 font-extrabold shadow-[0_0_20px_rgba(163,230,53,0.6)] cursor-pointer text-center">
                                     SCARICA LA LOCANDINA
                                 </a>
+                            </div>
+                        @else
+                            <div class="w-full h-48 border border-dashed border-lime-400/40 flex items-center justify-center bg-zinc-900/50">
+                                <span class="text-lime-400 font-mono tracking-widest text-xs uppercase">[ {{ Str::upper($activeEvent->title) }} &bull; FLYER IN ARRIVO ]</span>
                             </div>
                         @endif
                     </div>
@@ -72,19 +53,15 @@
                             // SERATA SOLD OUT - CAPIENZA MASSIMA RAGGIUNTA
                         </div>
                         <p class="text-xs font-mono text-zinc-300 uppercase tracking-wider">
-                            Capienza esaurita ({{ $soldTicketsCount }}/{{ $activeEvent->tickets_limit }} biglietti). Ci vediamo sotto cassa (salvo disponibilità limitata all'ingresso).
+                            Capienza esaurita ({{ $soldTicketsCount }}/{{ $activeEvent->tickets_limit }} biglietti). Ci vediamo sotto cassa (salvo disponibilità limitata all\x27ingresso).
                         </p>
                     </div>
                 @else
-                    <form action="{{ route('checkout.process') }}" method="POST" class="bg-zinc-950/90 border border-lime-400/40 p-6 space-y-4 shadow-[0_0_25px_rgba(0,0,0,0.8)] backdrop-blur text-left">
+                    <form action="{{ route("checkout.process") }}" method="POST" class="bg-zinc-950/90 border border-lime-400/40 p-6 space-y-4 shadow-[0_0_25px_rgba(0,0,0,0.8)] backdrop-blur text-left">
                         @csrf
                         <input type="hidden" name="event_id" value="{{ $activeEvent->id }}">
 
-                        @if($activeEvent->flyer_path)
-                            @php
-                                $flyerUrl = $activeEvent->flyer_path;
-                                $flyerSrc = str_starts_with($flyerUrl, 'http') ? $flyerUrl : (str_starts_with($flyerUrl, 'storage/') || str_starts_with($flyerUrl, 'img/') ? asset($flyerUrl) : asset('storage/' . $flyerUrl));
-                            @endphp
+                        @if($flyerSrc)
                             <img src="{{ $flyerSrc }}" class="w-full h-auto mb-4 border border-lime-400 shadow-[0_0_15px_rgba(163,230,53,0.4)]" alt="Official Event Flyer">
                         @else
                             <div class="w-full h-48 mb-4 border border-dashed border-lime-400/40 flex items-center justify-center bg-zinc-900/50">
@@ -108,19 +85,12 @@
                         </div>
                     </form>
                 @endif
-            @else
-                <div class="flex flex-wrap justify-center gap-6">
-                    <button type="submit" class="bg-lime-500 hover:bg-lime-400 text-black font-extrabold px-10 py-5 rounded-none uppercase tracking-widest shadow-[0_0_20px_rgba(163,230,53,0.6)] transition font-mono border border-lime-300 cursor-pointer">
-                        RISERVA IL TUO INGRESSO
-                    </button>
-                </div>
-            @endif
-        </div>
+            </div>
+        @endif
     </div>
 </div>
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36 space-y-32 md:space-y-40">
-    <!-- Artists Grid (4) -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-20 md:space-y-28">
     <div id="artists">
         <div class="flex justify-between items-end mb-12 border-b border-zinc-800 pb-4">
             <h2 class="text-2xl md:text-4xl font-black uppercase tracking-wider text-white">ARTISTS</h2>

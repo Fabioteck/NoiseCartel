@@ -81,6 +81,25 @@
                 </div>
             </div>
 
+            @php
+                $hasPending = $tickets->contains(fn($t) => ($t->status ?? 'pagato') === 'in_attesa');
+            @endphp
+
+            @if($hasPending)
+                <div class="bg-orange-950/40 border border-orange-500/60 p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div>
+                        <span class="text-xs text-orange-400 font-bold uppercase block">// STATO: PRENOTAZIONE IN ATTESA DI SALDO</span>
+                        <p class="text-zinc-300 text-xs mt-1">Conferma di aver ricevuto il pagamento (es. Revolut) da parte dell'utente per sbloccare e inviare il pass definitivo.</p>
+                    </div>
+                    <form action="{{ route('admin.tickets.unlock', $stripe_session_id) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="px-6 py-3 bg-lime-500 hover:bg-lime-400 text-black font-extrabold text-xs uppercase tracking-widest transition shadow-[0_0_15px_rgba(163,230,53,0.6)] cursor-pointer">
+                            SBLOCCA E INVIA PASS &rarr;
+                        </button>
+                    </form>
+                </div>
+            @endif
+
             <div class="border-t border-zinc-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
                 <span class="text-xs text-red-400 uppercase">// ZONA PERICOLO AMMINISTRATIVA</span>
                 <form action="{{ route('admin.tickets.destroy', $stripe_session_id) }}" method="POST" onsubmit="return confirm('ATTENZIONE: Vuoi davvero invalidare e rimuovere definitivamente questa transazione e tutti i pass associati?');">

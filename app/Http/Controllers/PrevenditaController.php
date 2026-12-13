@@ -78,12 +78,12 @@ class PrevenditaController extends Controller
                 'stripe_session_id' => 'offline_' . Str::random(16),
                 'ticket_code' => 'NC-PREN-' . strtoupper(Str::random(6)),
                 'is_checked_in' => false,
-                'status' => 'prenotato',
+                'status' => 'in_attesa',
             ]);
 
             try {
-                Mail::to($ticket->email)->send(new \App\Mail\PassBigliettoMail($ticket));
-                Log::info('Reservation ticket email dispatched to: ' . $ticket->email . ' with code ' . $ticket->ticket_code);
+                Mail::to($ticket->email)->send(new \App\Mail\PrenotazioneInAttesaMail($ticket));
+                Log::info('Reservation pending payment email dispatched to: ' . $ticket->email . ' with code ' . $ticket->ticket_code);
             } catch (\Exception $mailEx) {
                 Log::error('Reservation mail dispatch error: ' . $mailEx->getMessage());
             }
@@ -95,7 +95,8 @@ class PrevenditaController extends Controller
 
     public function success(Request $request)
     {
-        return view('checkout.success');
+        $event = Event::where('is_active', true)->first();
+        return view('checkout.success', compact('event'));
     }
 
     public function checkIn($ticket_code)
